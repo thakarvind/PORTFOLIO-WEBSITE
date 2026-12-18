@@ -9,23 +9,7 @@ const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FINE = matchMedia('(pointer: fine)').matches;
 
 if (!REDUCED) {
-  /* ---- scroll progress hairline ---- */
-  try {
-    const bar = document.createElement('div');
-    bar.id = 'animProgress';
-    bar.setAttribute('aria-hidden', 'true');
-    document.body.prepend(bar);
-    let ticking = false;
-    const update = () => {
-      ticking = false;
-      const max = document.documentElement.scrollHeight - innerHeight;
-      bar.style.transform = 'scaleX(' + (max > 0 ? scrollY / max : 0) + ')';
-    };
-    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
-    addEventListener('scroll', onScroll, { passive: true });
-    addEventListener('resize', onScroll, { passive: true });
-    update();
-  } catch (e) { /* decorative */ }
+  /* scroll progress hairline removed by request (was #animProgress) */
 
   /* ---- smoothed magnetic hover ---- */
   if (FINE) {
