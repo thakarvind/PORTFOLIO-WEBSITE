@@ -66,6 +66,7 @@
   -webkit-text-fill-color:transparent; color:#f3e5cf;
   pointer-events:none; user-select:none;
   opacity:0;
+  will-change:transform, opacity;
 }
 
 /* ---------- portrait: dark-toned cutout, alpha matte of hero.png · centred on every layout ---------- */
@@ -76,6 +77,7 @@
   height:min(91vh, 74vw, 980px); width:auto; max-width:none;
   pointer-events:none; user-select:none; -webkit-user-drag:none;
   opacity:0;
+  will-change:transform;
 }
 
 /* ---------- top bar: wordmark · nav · connect pill ---------- */
@@ -236,24 +238,29 @@
 }
 .hero-red .hr-globe svg{width:76%; height:76%; display:block;}
 
-/* ---------- entrance (plays once the loader adds body.ready) ---------- */
-@keyframes hrRise{0%{opacity:0; transform:translateY(22px);} 100%{opacity:1; transform:translateY(0);}}
+/* ---------- entrance (plays once the loader adds body.ready) ----------
+   Compositor-only: opacity + translate. No animated blur filter on the giant
+   title (it repainted a ~3000px text layer every frame -> janky opening).
+   The portrait is opaque for its whole entrance: it used to fade in from
+   opacity 0, so the title letters behind it (the "F") showed through the
+   head while it was translucent. */
+@keyframes hrRise{0%{opacity:0; transform:translateY(20px);} 100%{opacity:1; transform:translateY(0);}}
 @keyframes hrFade{0%{opacity:0;} 100%{opacity:1;}}
-@keyframes hrTitleIn{0%{opacity:0; transform:translate(-50%, 30px); filter:blur(10px);} 100%{opacity:1; transform:translate(-50%, 0); filter:blur(0);}}
-@keyframes hrPortraitIn{0%{opacity:0; transform:translate(-50%, 26px);} 100%{opacity:1; transform:translate(-50%, 0);}}
+@keyframes hrTitleIn{0%{opacity:0; transform:translate(-50%, 24px);} 100%{opacity:1; transform:translate(-50%, 0);}}
+@keyframes hrPortraitIn{0%{opacity:1; transform:translate(-50%, 38px);} 100%{opacity:1; transform:translate(-50%, 0);}}
 
-body.ready .hero-red .hr-brand{animation:hrRise .9s var(--ease) .05s both;}
-body.ready .hero-red .hr-top .nav-links{animation:hrFade 1s ease .12s both;}
-body.ready .hero-red .hr-connect{animation:hrFade 1s ease .18s both;}
-body.ready .hero-red .hr-title{animation:hrTitleIn 1.25s var(--ease) .08s both;}
-body.ready .hero-red .hr-portrait{animation:hrPortraitIn 1.3s var(--ease) .28s both;}
-body.ready .hero-red .hr-kicker{animation:hrRise .9s var(--ease) .42s both;}
-body.ready .hero-red .hr-role .hr-role-a{animation:hrRise .95s var(--ease) .5s both;}
-body.ready .hero-red .hr-role .hr-role-b{animation:hrRise .95s var(--ease) .6s both;}
-body.ready .hero-red .hr-desc{animation:hrRise .95s var(--ease) .7s both;}
-body.ready .hero-red .hr-cta{animation:hrFade 1s ease .82s both;}
-body.ready .hero-red .hr-note{animation:hrRise .95s var(--ease) .62s both;}
-body.ready .hero-red .hr-loc{animation:hrRise .95s var(--ease) .74s both;}
+body.ready .hero-red .hr-brand{animation:hrRise .8s var(--ease) .05s both;}
+body.ready .hero-red .hr-top .nav-links{animation:hrFade .8s ease .08s both;}
+body.ready .hero-red .hr-connect{animation:hrFade .8s ease .12s both;}
+body.ready .hero-red .hr-title{animation:hrTitleIn 1.05s var(--ease) .02s both;}
+body.ready .hero-red .hr-portrait{animation:hrPortraitIn 1.15s var(--ease) .12s both;}
+body.ready .hero-red .hr-kicker{animation:hrRise .8s var(--ease) .32s both;}
+body.ready .hero-red .hr-role .hr-role-a{animation:hrRise .85s var(--ease) .38s both;}
+body.ready .hero-red .hr-role .hr-role-b{animation:hrRise .85s var(--ease) .46s both;}
+body.ready .hero-red .hr-desc{animation:hrRise .85s var(--ease) .56s both;}
+body.ready .hero-red .hr-cta{animation:hrFade .85s ease .72s both;}
+body.ready .hero-red .hr-note{animation:hrRise .85s var(--ease) .48s both;}
+body.ready .hero-red .hr-loc{animation:hrRise .85s var(--ease) .62s both;}
 
 @media (prefers-reduced-motion: reduce){
   .hero-red .hr-title, .hero-red .hr-portrait, .hero-red .hr-brand, .hero-red .hr-top .nav-links,
@@ -273,7 +280,7 @@ body.ready .hero-red .hr-loc{animation:hrRise .95s var(--ease) .74s both;}
 }
 
 /* ---------- stacked layout: phones + portrait tablets (≤860px, or ≤1024px in portrait) ---------- */
-@keyframes hrTitleInM{0%{opacity:0; transform:translateY(22px); filter:blur(8px);} 100%{opacity:1; transform:translateY(0); filter:blur(0);}}
+@keyframes hrTitleInM{0%{opacity:0; transform:translateY(20px);} 100%{opacity:1; transform:translateY(0);}}
 @media (max-width: 860px), (max-width: 1024px) and (orientation: portrait){
   .site-frame.hr-frame{margin:0 !important; border-radius:0 !important;}
   .hero.hero-red{height:auto !important; min-height:100vh !important;min-height:100svh !important; padding:0 0 34px !important;}
@@ -303,6 +310,7 @@ body.ready .hero-red .hr-loc{animation:hrRise .95s var(--ease) .74s both;}
   .hero-red .hr-portrait{
     position:absolute; left:50%; right:auto; bottom:auto; top:132px;
     height:52vh; max-height:520px; z-index:3; opacity:0;
+    will-change:transform;
     /* the cutout ends at the image's bottom edge — dissolve the lower sleeve into the black aura */
     -webkit-mask-image:linear-gradient(to bottom, #000 0%, #000 68%, rgba(0,0,0,.55) 85%, rgba(0,0,0,0) 100%);
     mask-image:linear-gradient(to bottom, #000 0%, #000 68%, rgba(0,0,0,.55) 85%, rgba(0,0,0,0) 100%);
