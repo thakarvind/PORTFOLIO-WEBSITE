@@ -500,3 +500,9 @@
   from{ opacity:0; transform:translate(-6px,-50%); }
   to{ opacity:1; transform:translate(0,-50%); }
 }
+
+/* phone popover must sit above the portrait / title / panels layers
+   (the connect panel itself is transparent, so raising it paints nothing) */
+.ez-connect{ z-index:6 !important; }
+.ez-phone-pop{ background:rgba(8,6,9,.97) !important; }
+.ez-phone-pop::before{ background:rgba(8,6,9,.97) !important; }
