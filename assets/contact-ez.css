@@ -436,3 +436,67 @@
 @media (prefers-reduced-motion: reduce){
   .ez-icons a{ transition:none; }
 }
+
+/* ---- phone icon: small popover with the number as a blue dialer link ---- */
+.ez-phone-wrap{ position:relative; display:block; line-height:0; }
+.ez-phone-pop{
+  position:absolute;
+  left:calc(100% + 12px);
+  top:50%;
+  z-index:8;
+  display:flex;
+  align-items:center;
+  padding:calc(10 * var(--u)) calc(14 * var(--u));
+  border-radius:calc(12 * var(--u));
+  border:1px solid rgba(255,255,255,.18);
+  background:rgba(10,8,10,.93);
+  box-shadow:0 18px 40px rgba(0,0,0,.55);
+  white-space:nowrap;
+  transform:translateY(-50%);
+  animation:ezPopIn .26s cubic-bezier(.2,.8,.3,1.1) both;
+}
+.ez-phone-pop[hidden]{ display:none; }
+.ez-phone-pop::before{
+  content:"";
+  position:absolute;
+  left:calc(-5 * var(--u));
+  top:50%;
+  width:calc(8 * var(--u));
+  height:calc(8 * var(--u));
+  margin-top:calc(-4 * var(--u));
+  transform:rotate(45deg);
+  background:rgba(10,8,10,.93);
+  border-left:1px solid rgba(255,255,255,.18);
+  border-bottom:1px solid rgba(255,255,255,.18);
+}
+.ez-phone-pop a{
+  display:inline-flex !important;
+  width:auto !important;
+  height:auto !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:none !important;
+  transform:none !important;
+  align-items:center;
+  gap:calc(8 * var(--u));
+  font-family:var(--mono, "JetBrains Mono", monospace);
+  font-size:clamp(.6rem, 2.2cqw, .8rem);
+  letter-spacing:.12em;
+  color:#4da3ff !important;
+  text-decoration:none;
+}
+.ez-phone-pop a:hover{ color:#82bdff !important; text-decoration:underline; background:none !important; }
+.ez-phone-pop svg{
+  width:calc(13 * var(--u)) !important;
+  height:calc(13 * var(--u)) !important;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+@keyframes ezPopIn{
+  from{ opacity:0; transform:translate(-6px,-50%); }
+  to{ opacity:1; transform:translate(0,-50%); }
+}
