@@ -1,0 +1,30 @@
+/* ==========================================================================
+   PANEL GLOWS
+   The single red silk is replaced with the multi-colour blurred palette read
+   from the reference pin - one distinct soft colour per panel.
+   Experience panels: ember rose / steel blue / olive gold / violet
+   (see experience-cards.css)
+   Achievements: the remaining pin colours - lavender and moss green.
+   Plain radial gradients: no images, no filters, no blend modes.
+   ========================================================================== */
+
+#achievements .a-box::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  border-radius:inherit;
+  opacity:.55;
+  transition:opacity .35s ease;
+  background:
+    radial-gradient(95% 85% at 22% 85%, rgba(var(--ab-a, 170,150,220), .44), transparent 68%),
+    radial-gradient(80% 70% at 80% 55%, rgba(var(--ab-b, 110,120,210), .24), transparent 72%);
+}
+#achievements .a-box:hover::after{ opacity:.85; }
+
+/* lavender · moss green (pin colours not used by Experience) */
+#achievements .a-box:nth-child(1){ --ab-a:170,150,220; --ab-b:110,120,210; }
+#achievements .a-box:nth-child(2){ --ab-a:120,150,110; --ab-b:170,160,90; }
+
+#achievements .a-box > *{ position:relative; z-index:1; }

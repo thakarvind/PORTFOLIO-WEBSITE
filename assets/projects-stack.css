@@ -1,0 +1,204 @@
+/* ==========================================================================
+   PROJECTS - stacking project cards (reference layout, site theme)
+   Each card = header (big index + label + title + GitHub pill) above an image
+   collage (two stacked thumbs left, one large preview right). Cards are
+   position:sticky with a small per-card offset, so as you scroll each card
+   slides up and stacks over the previous one, leaving its rounded outline
+   visible - the stacked-panel animation from the reference.
+   Everything stays inside the section's .wrap panel.
+   ========================================================================== */
+
+#work .pj-stack{
+  display:flex;
+  flex-direction:column;
+  gap:0;
+  margin-top:34px;
+  position:relative;
+}
+
+#work .pj-card{
+  position:-webkit-sticky;
+  position:sticky;
+  top:calc(30px + var(--pj-i, 0) * 15px);
+  display:block !important;
+  flex:none !important;
+  min-height:0 !important;
+  max-height:none !important;
+  width:100%;
+  padding:0 !important;
+  margin:0 0 26px !important;
+  gap:0 !important;
+  border:1px solid rgba(255,255,255,.1) !important;
+  border-radius:22px !important;
+  background:
+    radial-gradient(120% 90% at 85% 0%, rgba(var(--pj-tint, 255,255,255), .07), transparent 55%),
+    linear-gradient(165deg, #17131a 0%, #0d0b10 48%, #070609 100%) !important;
+  box-shadow:0 34px 80px -34px rgba(0,0,0,.92), inset 0 1px 0 rgba(255,255,255,.055);
+  overflow:hidden !important;
+  isolation:isolate;
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+  transition:border-color .35s ease, box-shadow .4s ease !important;
+}
+#work .pj-card:hover{
+  border-color:rgba(var(--pj-tint, 255,255,255), .3) !important;
+  box-shadow:0 40px 90px -34px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.08);
+}
+#work .pj-card:nth-child(1){ --pj-i:0; }
+#work .pj-card:nth-child(2){ --pj-i:1; }
+#work .pj-card:nth-child(3){ --pj-i:2; }
+#work .pj-card:nth-child(4){ --pj-i:3; }
+#work .pj-card:nth-child(5){ --pj-i:4; }
+
+/* ---- header ---- */
+#work .pj-head{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  padding:16px 20px 15px;
+  border-bottom:1px solid rgba(255,255,255,.07);
+  position:relative;
+  z-index:2;
+}
+#work .pj-num{
+  flex:none;
+  font-family:"Space Grotesk",sans-serif;
+  font-size:clamp(1.65rem, 3vw, 2.15rem);
+  font-weight:700;
+  line-height:.8;
+  letter-spacing:-.03em;
+  color:#f2efec;
+}
+#work .pj-id{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  min-width:0;
+}
+#work .pj-label{
+  font-family:"JetBrains Mono",ui-monospace,monospace;
+  font-size:.5rem;
+  letter-spacing:.26em;
+  line-height:1;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.4);
+}
+#work .pj-title{
+  margin:0 !important;
+  font-size:clamp(.95rem, 1.5vw, 1.18rem) !important;
+  font-weight:600 !important;
+  letter-spacing:-.01em !important;
+  line-height:1.16 !important;
+  color:#f4f1ee !important;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+#work .pj-open{
+  margin-left:auto;
+  flex:none;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 14px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.24);
+  font-family:"Space Grotesk",sans-serif;
+  font-size:.54rem;
+  font-weight:600;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.8);
+  transition:background .3s ease, border-color .3s ease, color .3s ease;
+  white-space:nowrap;
+}
+#work .pj-arrow{ font-size:.66rem; line-height:1; color:var(--tint, #ff7a18); }
+#work .pj-card:hover .pj-open{
+  background:rgba(255,255,255,.08);
+  border-color:rgba(255,255,255,.4);
+  color:#fff;
+}
+#work .pj-logo{ display:none !important; }
+
+/* ---- collage (placeholder slots until project images arrive) ---- */
+#work .pj-gallery{
+  display:grid;
+  grid-template-columns:minmax(0, .82fr) minmax(0, 1.18fr);
+  gap:12px;
+  height:clamp(200px, 30vh, 264px);
+  padding:14px 20px 20px;
+}
+#work .pj-col{
+  display:grid;
+  grid-template-rows:1fr 1fr;
+  gap:12px;
+  min-height:0;
+}
+#work .pj-img{
+  position:relative;
+  min-height:0;
+  border-radius:16px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.06);
+  background:
+    radial-gradient(110% 80% at 18% 8%, rgba(255,255,255,.10), transparent 55%),
+    linear-gradient(155deg, rgba(var(--pj-tint, 255,255,255), .16) 0%, rgba(18,14,19,.9) 52%, #070609 100%);
+}
+#work .pj-img::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size:26px 26px;
+  opacity:.55;
+}
+#work .pj-img::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg, transparent 55%, rgba(0,0,0,.35) 100%);
+  pointer-events:none;
+}
+#work .pj-img > img{
+  position:absolute;
+  inset:0;
+  margin:auto;
+  width:44px;
+  height:44px;
+  object-fit:contain;
+  opacity:.5;
+  -webkit-filter:grayscale(1) brightness(1.8);
+  filter:grayscale(1) brightness(1.8);
+}
+#work .pj-c > img{ width:64px; height:64px; opacity:.42; }
+
+/* ---- small screens ---- */
+@media (max-width:860px){
+  #work .pj-stack{ margin-top:22px; }
+  #work .pj-card{
+    top:calc(16px + var(--pj-i, 0) * 10px);
+    margin-bottom:16px !important;
+    border-radius:18px !important;
+  }
+  #work .pj-head{ gap:12px; padding:13px 14px 12px; flex-wrap:wrap; }
+  #work .pj-num{ font-size:1.5rem; }
+  #work .pj-title{ font-size:.9rem !important; }
+  #work .pj-open{ padding:6px 11px; font-size:.5rem; }
+  #work .pj-gallery{
+    grid-template-columns:1fr;
+    height:auto;
+    gap:10px;
+    padding:10px 14px 14px;
+  }
+  #work .pj-col{ grid-template-rows:none; grid-template-columns:1fr 1fr; height:96px; }
+  #work .pj-c{ height:150px; }
+  #work .pj-img{ border-radius:12px; }
+}
+
+/* ---- reduced motion: plain list, no sticky stack ---- */
+@media (prefers-reduced-motion: reduce){
+  #work .pj-card{ position:relative; top:auto; }
+}

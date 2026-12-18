@@ -1,5 +1,6 @@
 (function () {
   if (!window.THREE) return;
+  if (window.__perfLite) return; /* native-scroll / low-power browsers keep the static SVG fallback */
   var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var links = Array.prototype.slice.call(document.querySelectorAll(".gold-link"));
   if (!links.length) return;
@@ -58,13 +59,45 @@
     scene.add(mesh);
   } catch (err) { return; /* frosted glass fallback stays */ }
 
+  var ctxLost = false;
+  function dropCanvases() {
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      if (it.canvas && it.canvas.parentNode) it.canvas.parentNode.removeChild(it.canvas);
+      it.el.classList.remove("webgl-on");
+      it.mounted = false;
+    }
+  }
+
   function ensureRenderer() {
-    if (renderer) return true;
+    if (renderer) return !ctxLost;
+    if (ctxLost) return false;
     try {
       renderer = new THREE.WebGLRenderer({ antialias: USE_AA, alpha: true });
       renderer.setPixelRatio(DPR);
       renderer.setSize(W, H, false);
       renderer.setClearColor(0x000000, 0);
+      var cv = renderer.domElement;
+      /* WebGL context can be lost by the OS/browser (tab backgrounded, GPU reset):
+         fall back to the static SVG connector instead of spamming errors, then
+         repaint the visible connectors if the browser restores the context. */
+      cv.addEventListener("webglcontextlost", function (e) {
+        e.preventDefault();
+        ctxLost = true;
+        running = false;
+        try { dropCanvases(); } catch (_) {}
+      }, false);
+      cv.addEventListener("webglcontextrestored", function () {
+        ctxLost = false;
+        if (!visCount) return;
+        try {
+          renderFrame();
+          for (var i = 0; i < items.length; i++) {
+            if (items[i].visible) { blit(items[i]); mount(items[i]); }
+          }
+          if (!reduced) kickFrame();
+        } catch (_) {}
+      }, false);
       return true;
     } catch (err) { renderer = null; return false; }
   }
@@ -130,7 +163,7 @@
      uneven pacing (judder at 60Hz, alternate frames at 120Hz). Motion is
      already dt-scaled, so rendering every rAF gives the same speed, smoothly. */
   function frame(now) {
-    if (document.hidden || !visCount || !renderer) { running = false; return; }
+    if (document.hidden || !visCount || !renderer || ctxLost) { running = false; return; }
     requestAnimationFrame(frame);
     var DS = Math.min((now - (lastF || now)) / 16.667, 3) || 1;
     lastF = now;

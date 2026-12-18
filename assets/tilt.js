@@ -8,8 +8,9 @@
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     /* NOTE: .nameform-col is intentionally NOT tilted — a 3D perspective transform on
        the parent of stroked (-webkit-text-stroke) type forces the text to re-raster
-       every frame, causing the visible jitter/shake. Cards keep their tilt. */
-    var cards = document.querySelectorAll(".m-box, .a-box");
+       every frame, causing the visible jitter/shake. Cards keep their tilt.
+       .m-box excluded by request — project cards keep no hover view/motion. */
+    var cards = document.querySelectorAll(".a-box");
     Array.prototype.forEach.call(cards, function (el) {
       if (el.__tilt) return;
       el.__tilt = true;

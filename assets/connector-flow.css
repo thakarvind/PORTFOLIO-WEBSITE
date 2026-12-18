@@ -1,0 +1,156 @@
+/* ==========================================================================
+   CONNECTOR FLOW - the light travels along the thread between two panels
+   Thread = the existing hourglass outline (SVG, stable, never morphs).
+   A small glowing bulb runs from one end node to the other (direction follows
+   the scroll), then the destination node ripples and a bubble effect plays on
+   the panel it lands on. Transform/opacity only -> compositor-friendly.
+   ========================================================================== */
+
+/* no red silk inside the thread: keep only the thin outline */
+.gold-link::after{ display:none !important; }
+.gold-link svg path{ vector-effect:non-scaling-stroke; }
+
+.gold-link .gl-node{
+  position:absolute;
+  left:50%;
+  width:9px;
+  height:9px;
+  margin:-4.5px 0 0 -4.5px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.5);
+  background:#060407;
+  box-shadow:0 0 10px rgba(255,150,80,.22);
+  pointer-events:none;
+  z-index:3;
+}
+.gold-link .gl-node-a{ top:0; }
+.gold-link .gl-node-b{ bottom:0; }
+
+.gold-link .gl-node.ping::after{
+  content:"";
+  position:absolute;
+  inset:-1px;
+  border-radius:50%;
+  border:1px solid rgba(255,196,140,.9);
+  animation:glNodePing 1.05s cubic-bezier(.2,.7,.2,1) forwards;
+}
+@keyframes glNodePing{
+  0%{ opacity:.95; transform:scale(.6); }
+  100%{ opacity:0; transform:scale(3.4); }
+}
+
+.gold-link .gl-bulb{
+  position:absolute;
+  left:50%;
+  top:0;
+  width:13px;
+  height:13px;
+  margin:-6.5px 0 0 -6.5px;
+  border-radius:50%;
+  background:radial-gradient(circle, #fff 0 32%, rgba(255,214,170,.95) 46%, rgba(255,140,60,.32) 66%, rgba(255,110,40,0) 78%);
+  box-shadow:0 0 12px 3px rgba(255,160,80,.5), 0 0 32px 10px rgba(255,110,40,.2);
+  opacity:0;
+  pointer-events:none;
+  z-index:4;
+}
+
+.gold-link.traveling > svg path{
+  stroke:rgba(255,196,150,.7);
+  transition:stroke .5s ease;
+}
+
+/* bubble that pops on the destination panel when the light arrives */
+.sec-bubble{
+  position:absolute;
+  left:50%;
+  width:96px;
+  height:96px;
+  margin-left:-48px;
+  border-radius:50%;
+  border:1px solid rgba(255,172,104,.85);
+  box-shadow:0 0 26px rgba(255,120,40,.35), inset 0 0 20px rgba(255,120,40,.16);
+  background:radial-gradient(circle, rgba(255,150,70,.14) 0%, rgba(255,120,40,.05) 45%, transparent 70%);
+  pointer-events:none;
+  opacity:0;
+  z-index:0;
+}
+.sec-bubble.at-top{ top:0; transform-origin:50% 0; }
+.sec-bubble.at-bottom{ bottom:0; transform-origin:50% 100%; }
+
+.sec-bubble.go{ animation:secBubble 1.15s cubic-bezier(.2,.7,.2,1) forwards; }
+.sec-bubble.go::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  border:1px solid rgba(255,206,160,.55);
+  opacity:0;
+  animation:secBubble 1.3s cubic-bezier(.2,.7,.2,1) .2s forwards;
+}
+@keyframes secBubble{
+  0%{ opacity:0; transform:scale(.12); }
+  12%{ opacity:.95; }
+  55%{ opacity:.4; }
+  100%{ opacity:0; transform:scale(1.08); }
+}
+
+/* very soft corner glow on the panel the light arrives at */
+.panel-glow{
+  border-radius:14px;
+  background:
+    radial-gradient(34% 26% at 0% 0%, rgba(255,142,72,.20), transparent 72%),
+    radial-gradient(34% 26% at 100% 0%, rgba(255,120,50,.17), transparent 72%),
+    radial-gradient(34% 26% at 0% 100%, rgba(255,120,50,.17), transparent 72%),
+    radial-gradient(34% 26% at 100% 100%, rgba(255,142,72,.20), transparent 72%);
+  opacity:0;
+  animation:panelGlow 1.55s ease forwards;
+}
+@keyframes panelGlow{
+  0%{ opacity:0; }
+  18%{ opacity:1; }
+  100%{ opacity:0; }
+}
+
+/* scroll cue in the black space between the welcome slide and the next panel
+   (replaces the connector there; same thin amber bar + spaced label) */
+.scroll-cue{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(10px, 1.4vw, 16px);
+  padding:clamp(34px, 6vh, 56px) 0 clamp(30px, 5vh, 48px);
+  color:rgba(255,255,255,.6);
+  font-family:"Space Grotesk","JetBrains Mono",ui-monospace,monospace;
+  font-weight:600;
+  font-size:clamp(.56rem, .9vw, .72rem);
+  line-height:1;
+  letter-spacing:.52em;
+  text-transform:uppercase;
+  pointer-events:none;
+  -webkit-user-select:none;
+  user-select:none;
+}
+.scroll-cue i{
+  flex:none;
+  width:2px;
+  height:clamp(13px, 1.5vw, 18px);
+  border-radius:2px;
+  background:linear-gradient(180deg, #ffb347 0%, #ff8a1f 58%, rgba(255,138,31,.18) 100%);
+  transform-origin:50% 0;
+  animation:glScrollCue 2.4s cubic-bezier(.45,0,.25,1) infinite;
+}
+@keyframes glScrollCue{
+  0%{ transform:scaleY(.45); opacity:.35; }
+  45%{ transform:scaleY(1); opacity:1; }
+  100%{ transform:scaleY(.45); opacity:.35; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .scroll-cue i{ animation:none; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .gold-link .gl-bulb,
+  .gold-link .gl-node{ display:none; }
+  .sec-bubble{ display:none; }
+}

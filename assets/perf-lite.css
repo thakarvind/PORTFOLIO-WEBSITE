@@ -1,0 +1,75 @@
+/* ==========================================================================
+   PERF-LITE (Firefox / Safari / low-power / ?lite=1)
+   The head script adds html.perf-lite when window.__perfLite is true.
+   Firefox composites large CSS filters, masks and backdrop-filter on the CPU,
+   which showed up as jittery wheel scrolling. These rules keep the exact same
+   layout/colour mood with cheap gradients + plain alpha, removing the costly
+   blur/blend/backdrop passes while scrolling.
+   ========================================================================== */
+
+html.perf-lite *,
+html.perf-lite *::before,
+html.perf-lite *::after{
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+  /* Firefox software-composites large blurred shadows on every scroll frame;
+     removing them alone roughly doubles scroll frame rate there. */
+  box-shadow:none !important;
+  text-shadow:none !important;
+}
+
+/* animated full-screen overlays: hide (subtle grain / vignette / spark canvas) */
+html.perf-lite .grain,
+html.perf-lite #sparks,
+html.perf-lite .vignette{ display:none !important; }
+
+/* hero bloom: radial gradient is already soft, no 30px blur animation needed */
+html.perf-lite .hero-glow{
+  filter:none !important;
+  animation:none !important;
+  opacity:.72 !important;
+}
+
+/* elements that used backdrop-filter keep readable solid-ish fills */
+html.perf-lite .hr-connect{ background:rgba(22,4,7,.62) !important; }
+html.perf-lite .hr-globe{ background:rgba(16,3,6,.58) !important; }
+html.perf-lite .pm-back{ background:rgba(2,2,4,.9) !important; }
+html.perf-lite .pm-panel{ background:rgba(13,14,19,.98) !important; }
+
+/* right-edge words: static text only; the blurred/masked/blended glow pseudo
+   layer behind each word is the single biggest scroll cost in Firefox. */
+html.perf-lite .edge-word{
+  will-change:auto !important;
+  animation:none !important;
+}
+html.perf-lite .edge-word::before{ display:none !important; }
+
+/* experience + certifications red silk backdrops: expensive filtered/masked
+   pseudo layers -> drop them (dark section + card gradients stay) */
+html.perf-lite #experience::before,
+html.perf-lite #certifications::before{ display:none !important; }
+
+/* welcome slide: drop the blended beam pseudo + hairline pseudo layer */
+html.perf-lite .wp-atmos{ filter:none !important; }
+html.perf-lite .wp-atmos::before{ display:none !important; }
+html.perf-lite .wp-grade::after{
+  mix-blend-mode:normal !important;
+  opacity:.3 !important;
+}
+html.perf-lite .wp-cine .nameform-title{ filter:none !important; }
+html.perf-lite .wp-cine::after{ display:none !important; }
+html.perf-lite .wp-scroll i{ animation:none !important; }
+
+/* card hover bloom: no blurred pseudo layer */
+html.perf-lite .a-box::before,
+html.perf-lite .svc::before,
+html.perf-lite .tool::before,
+html.perf-lite .xp-row::before,
+html.perf-lite .cert::before,
+html.perf-lite .m-box::before{
+  filter:none !important;
+}
+
+/* small looping box-shadow pulse -> static */
+html.perf-lite .f-pulse,
+html.perf-lite .m-track{ animation:none !important; }

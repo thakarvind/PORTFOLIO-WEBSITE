@@ -1,0 +1,123 @@
+/* === nav + hero CTA overrides (loaded last by index.html) ===
+   NAV: pure glass capsule + sliding frosted-glass thumb (reference style).
+   CTA: reference look - matte pill + red divider + round glass dock + red bloom. */
+
+/* ---- pitch-dark matte capsule: zero light, no gloss ---- */
+nav.top#topnav{
+  background:#17151a !important;
+  border:1px solid rgba(255,255,255,.14) !important;
+  border-radius:999px !important;
+  box-shadow:0 10px 30px rgba(0,0,0,.60) !important;
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+  padding:6px 10px !important;
+}
+nav.top#topnav.scrolled{
+  background:#17151a !important;
+  border:1px solid rgba(255,255,255,.14) !important;
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+}
+nav.top#topnav .nav-links{position:relative !important; gap:2px !important;}
+
+/* ---- items: names only, sitting above the slider ---- */
+nav.top#topnav .nav-links a{
+  position:relative !important;
+  z-index:1 !important;
+  flex-direction:row !important;
+  padding:8px 14px !important;
+  border-radius:999px !important;
+  background:none !important;
+  border:none !important;
+  box-shadow:none !important;
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+  color:#ff2a35 !important;
+  font-size:.56rem !important;
+  font-weight:700 !important;
+  letter-spacing:.18em !important;
+  text-transform:uppercase;
+  transition:color .3s ease !important;
+}
+nav.top#topnav .nav-links a::before{display:none !important;}
+nav.top#topnav .nav-links a:hover{color:#ff6b72 !important; transform:none !important;}
+nav.top#topnav .nav-links a.on{color:#ff4a52 !important; text-shadow:0 0 12px rgba(255,42,53,.55);}
+
+/* ---- sliding frosted-glass thumb ---- */
+nav.top#topnav .nav-slider{
+  position:absolute !important;
+  z-index:0 !important;
+  border-radius:999px !important;
+  background:linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,.06) 55%, rgba(255,255,255,.10)) !important;
+  border:1px solid rgba(255,255,255,.30) !important;
+  box-shadow:0 4px 12px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.40), inset 0 -6px 10px rgba(0,0,0,.20) !important;
+  backdrop-filter:blur(6px) !important;
+  -webkit-backdrop-filter:blur(6px) !important;
+  pointer-events:none !important;
+  transition:left .38s cubic-bezier(.2,.8,.2,1), width .38s cubic-bezier(.2,.8,.2,1), top .3s ease, height .3s ease;
+}
+
+/* contact links: inline icon + label */
+.elle-links a{display:inline-flex !important; align-items:center; gap:7px;}
+.elle-links .elle-ico{
+  width:14px; height:14px; flex:none;
+  stroke:currentColor; fill:none; stroke-width:1.7;
+  stroke-linecap:round; stroke-linejoin:round;
+}
+
+/* CTA: red divider at the pill's right edge - same red as the "+" */
+.hero-actions .cta-btn::after{
+  content:""; position:absolute; right:0; top:50%; transform:translateY(-50%);
+  width:2px; height:38px; border-radius:2px;
+  background:#ff2a35;
+  box-shadow:0 0 10px rgba(255,42,53,.55), 0 0 26px rgba(220,16,28,.30);
+}
+.hero-actions .cta-btn{padding-right:26px;}
+.hero-actions .cta-btn .cta-plus{color:#ff2a35 !important;}
+header.hero .hero-actions .cta-btn span{font-weight:700 !important;}
+
+/* dock: one fully round glass capsule */
+header.hero .hero-actions .hero-social-dock{border-radius:999px !important;}
+
+/* bloom: soft red ellipse from the divider, hot at source, dissolving right */
+header.hero .hero-actions::after{
+  left:150px !important;
+  width:340px !important;
+  height:120px !important;
+  background:radial-gradient(closest-side, rgba(220,20,28,.62), rgba(180,14,18,.22) 55%, transparent 100%) !important;
+  filter:blur(18px) !important;
+}
+
+/* === HERO PORTRAIT: red-rim portrait (hero.png, 1024x1536, pitch-black background) ===
+   The portrait is 2:3 with its own pure-black background, so on desktop: full-height
+   pinned to the right edge, no left fade-mask, and NO CSS filter (the old contrast(.98)
+   would lift pure #000 to dark grey). On mobile keep the existing cover / centred-top
+   layout but drop the same filter and lift opacity so the portrait stays visible. */
+@media (min-width:861px){
+  .hero .hero-bg{
+    position:absolute !important;
+    top:0 !important; bottom:auto !important;
+    right:0 !important; left:auto !important;
+    width:auto !important; height:100% !important;
+    max-width:none !important; max-height:none !important;
+    object-fit:contain !important; object-position:right top !important;
+    -webkit-mask-image:none !important; mask-image:none !important;
+    filter:none !important;
+    opacity:1 !important;
+    background:#000 !important;
+  }
+}
+/* desktop: hero description reads horizontally in a wide two-line measure
+   instead of the old narrow 360px column. The width is capped so it always
+   stays clear of the portrait (which is full-height and 2:3 at the right edge). */
+@media (min-width:861px){
+  .hero .description{
+    max-width: min(560px, max(340px, calc(91vw - 66.67vh - 28px))) !important;
+  }
+}
+@media (max-width:860px){
+  .hero .hero-bg{
+    filter:none !important;
+    opacity:.82 !important;
+  }
+}

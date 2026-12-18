@@ -1,0 +1,59 @@
+/* ==========================================================================
+   PAINT OPTIMIZATIONS (all browsers, visually near-identical)
+   Removes GPU/CPU-expensive effects that caused scroll jank while keeping
+   the same design language:
+   - backdrop-filter replaced with near-opaque fills
+   - continuous blur/blend animations made static / cheap gradients
+   - layered hero glow + grain animation stopped
+   - edge-word glow kept as a light radial gradient (no blur/mask/blend)
+   - section silk backdrops kept as soft red radial glows (no blur/mask)
+   Firefox/Safari/low-power additionally get perf-lite.css (more aggressive).
+   ========================================================================== */
+
+*, *::before, *::after{
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+}
+
+/* elements that relied on backdrop blur keep readable solid-ish fills */
+.hr-connect{ background:rgba(22,4,7,.62) !important; }
+.hr-globe{ background:rgba(16,3,6,.58) !important; }
+.pj-pill{ background:rgba(10,8,12,.64) !important; }
+.pm-back{ background:rgba(2,2,4,.88) !important; }
+.pm-panel{ background:rgba(13,14,19,.97) !important; }
+
+/* hero bloom: static, gradient is already soft */
+.hero-glow{ filter:none !important; animation:none !important; opacity:.8 !important; }
+
+/* project card images: no per-layer CSS filter (shade overlay handles contrast) */
+.pj-bg{ filter:none !important; -webkit-filter:none !important; }
+.pj-shade{
+  background:
+    radial-gradient(90% 70% at 82% 0%, rgba(var(--pj-tint, 255,255,255), .1), transparent 62%),
+    linear-gradient(180deg, rgba(5,4,6,.16) 0%, rgba(5,4,6,.48) 52%, rgba(5,4,6,.96) 100%);
+}
+
+/* welcome slide: static beams, cheap grain overlay, no lockup filter */
+.wp-atmos::before{ animation:none !important; mix-blend-mode:normal !important; opacity:.5 !important; }
+.wp-grade::after{ mix-blend-mode:normal !important; opacity:.26 !important; }
+.wp-cine .nameform-title{ filter:none !important; }
+
+/* film grain + status dot stay static (no idle compositor animation) */
+.grain{ animation:none !important; }
+.f-pulse{ animation:none !important; }
+
+/* right-edge words: plain outlined text, no silk glow */
+.edge-word{ will-change:auto !important; }
+.edge-word::before{ display:none !important; }
+
+/* experience: no section-level red silk (the cards carry the silk now) */
+#experience::before{ display:none !important; }
+
+/* certifications red backdrop: plain radial glow */
+#certifications::before{
+  filter:none !important;
+  -webkit-mask-image:none !important;
+  mask-image:none !important;
+  opacity:1 !important;
+  background:radial-gradient(64% 58% at 50% 36%, rgba(255,40,64,.13), rgba(255,40,64,.03) 48%, transparent 76%) !important;
+}

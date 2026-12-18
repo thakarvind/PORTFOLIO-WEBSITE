@@ -1,31 +1,61 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <link rel="icon" href="data:,"/>
-  <title>THAK ARAVIND — Portfolio | Data Analyst · Project Manager · Gen AI Researcher</title>
-  <meta name="description" content="THAK ARAVIND — I turn messy numbers into clear, beautiful insight."/>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b10'/%3E%3Ctext x='32' y='43' font-family='Arial' font-size='27' font-weight='700' fill='%23ff7a18' text-anchor='middle'%3ETA%3C/text%3E%3C/svg%3E"/>
+  <title>THAK ARAVIND &#8212; Portfolio | Data Analyst &#183; Project Manager &#183; Gen AI Researcher</title>
+  <meta name="description" content="Thak Aravind &#8212; I turn messy numbers into clear, beautiful insight."/>
   <script>window.__startupSparksHold=true;</script>
+  <script>
+  /* Cross-browser smoothness: define perf-lite once, before any deferred script reads it.
+     Non-Chromium engines (Firefox/Safari), low-core/low-memory devices, Save-Data,
+     reduced-motion users and ?lite=1 get native wheel scrolling (no Lenis wheel hijack),
+     no sparks rAF, no tilt and no WebGL connectors -> crisp, jank-free scrolling everywhere. */
+  (function(){
+    try{
+      var ua=navigator.userAgent||'';
+      var chromium=/(Chrome|Chromium|CriOS|Edg|OPR)\//.test(ua)&&!/Firefox\//.test(ua);
+      var cores=navigator.hardwareConcurrency||8;
+      var mem=navigator.deviceMemory||8;
+      var save=!!(navigator.connection&&navigator.connection.saveData);
+      var reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+      window.__perfLite=!chromium||cores<=4||mem<=4||save||reduce||/[?&]lite=1/.test(location.search);
+      if(window.__perfLite) document.documentElement.classList.add('perf-lite');
+      window.__edgeDriftOn=false;
+      /* Native compositor scrolling by default (no main-thread smooth-wheel hijack).
+         Opt in to Lenis inertia with ?lenis=1; cursor-fx ring loop stays off (ring is hidden). */
+      window.__lenisOn=/[?&]lenis=1/.test(location.search);
+      window.__customCursor=false;
+    }catch(e){window.__perfLite=false;}
+  })();
+  </script>
+  <script>window.__enableWebGLConnectors=false;/* connector flow: the traveling light (connector-flow.js) replaces the static Three.js bulb; set true to restore the WebGL lathe */</script>
   <script>if(!location.hash){history.scrollRestoration='manual';document.documentElement.style.scrollBehavior='auto';(function(){var released=false,timers=[];function reset(){if(!released)window.scrollTo({top:0,left:0,behavior:'instant'});}function release(){released=true;timers.forEach(clearTimeout);removeEventListener('wheel',release);removeEventListener('touchstart',release);removeEventListener('touchmove',release);removeEventListener('keydown',release);removeEventListener('pointerdown',release);}reset();addEventListener('pageshow',reset);addEventListener('load',reset);addEventListener('wheel',release,{passive:true,once:true});addEventListener('touchstart',release,{passive:true,once:true});addEventListener('touchmove',release,{passive:true,once:true});addEventListener('keydown',release,{passive:true,once:true});addEventListener('pointerdown',release,{passive:true,once:true});[0,100,300,700,1400].forEach(function(ms){timers.push(setTimeout(reset,ms));});})();}</script>
   <style>html.native-smooth{scroll-behavior:auto!important}</style>
-  <script>(function(){var raf=window.requestAnimationFrame;window.requestAnimationFrame=function(cb){if(typeof cb==='function'&&cb.toString().indexOf('__edgeVisible')!==-1)return 0;return raf.call(window,cb)};})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Julius+Sans+One&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Julius+Sans+One&family=Shippori+Mincho:wght@400;500;600;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&display=swap" rel="stylesheet">
     <!-- 120Hz buttery smooth scroll: Lenis is an ES module that exports the class.
        expose it as window.__LenisL BEFORE the classic defer site.js reads it. -->
   <!-- Verification marker: import{L as Lenis}from="./assets/lenis-C2IgWAIv.js" -->
   <script type="module">import{L as Lenis}from"./assets/lenis-C2IgWAIv.js";window.__LenisL=Lenis;</script>
-  <script defer src="assets/site.js?v=35"></script>
+  <script defer src="assets/anim-enhance-pre.js?v=1"></script>
+  <script defer src="assets/site.js?v=37"></script>
+  <script defer src="assets/edge-fit.js?v=2"></script>
+  <script defer src="assets/experience-cards.js?v=7"></script>
+  <script defer src="assets/projects-snap.js?v=2"></script>
+  <script defer src="assets/connector-flow.js?v=10"></script>
   <script defer src="assets/parallax.js?v=6"></script>
   <script defer src="assets/tilt.js?v=3"></script>
-  <script defer src="assets/scroll-fx.js?v=2"></script>
-  <link rel="preload" as="image" href="hero.png?v=2" fetchpriority="high" imagesrcset="hero.png?v=2 1x"/>
-  <link rel="preload" as="image" href="assets/aravind-contact.webp" fetchpriority="low"/>
+  <script defer src="assets/scroll-fx.js?v=1"></script>
+  <link rel="preload" as="image" href="assets/hero-red-petals-bl.png" fetchpriority="low"/>
+  <link rel="preload" as="image" href="assets/hero-red-bg.jpg?v=3" fetchpriority="high"/>
+  <link rel="preload" as="image" href="hero-portrait.png?v=6" fetchpriority="high"/>
   <link rel="stylesheet" href="assets/future-BLY98nfh.css?v=47">
+  <link rel="stylesheet" href="assets/anim-enhance.css?v=1">
   <style>
-    /* Experience logos — LinkedIn-style 48px rounded squares */
+    /* Experience logos &#183; LinkedIn-style 48px rounded squares */
     .xp-head{display:flex;align-items:center;gap:14px}
     .xp-logo{width:52px;height:52px;flex:0 0 52px;border-radius:12px;object-fit:cover;background:#fff;border:1px solid rgba(255,255,255,.09);box-shadow:0 6px 20px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.6);display:block;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease)}
     .xp-row:hover .xp-logo{transform:translateY(-2px) scale(1.02);border-color:rgba(255,122,24,.28);box-shadow:0 10px 28px rgba(0,0,0,.45),0 0 0 1px rgba(255,122,24,.12)}
@@ -63,7 +93,7 @@
       height:100% !important;
       object-fit:cover !important;
       object-position:right center !important;
-      /* pin the portrait to its own persistent GPU layer — prevents mid-scroll
+      /* pin the portrait to its own persistent GPU layer &#183; prevents mid-scroll
          texture eviction (the black block over the portrait in the recording) */
       transform:translateZ(0) !important;
       transition:none !important;
@@ -88,13 +118,7 @@
       }
     }
     .hero-backdrop{
-      position:absolute !important;
-      inset:0;
-      z-index:0;
-      pointer-events:none;
-      overflow:hidden;
-      background:#000;
-      opacity:1;
+      display:none !important;
     }
     .hero-backdrop img{
       width:100%; height:100%; object-fit:cover; object-position:right center;
@@ -129,7 +153,7 @@
       overflow:hidden;
       box-shadow:0 16px 40px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.06);
     }
-    .hero-reference-cards>div{ padding:26px 28px 30px !important; }
+    .hero-reference-cards>div{display:flex;flex-direction:column;gap:8px;padding:26px 28px 30px !important;}
     .hero-reference-cards>div{display:flex;flex-direction:column;gap:8px;padding:20px 26px 22px;}
     .hero-reference-cards>div+div{border-left:1px solid rgba(255,255,255,.08);}
     .hero-reference-cards strong{color:#f2f0ec;font:600 11px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;}
@@ -138,7 +162,7 @@
       .hero-reference-cards{right:0;width:100%; border-radius:16px 16px 0 0; min-height:118px;}
       .hero-reference-cards>div{padding:18px 18px 20px !important;}
     }
-    /* Gold-link connectors: STABLE Image-2 look — static blurred silk fill, no morph.
+    /* Gold-link connectors: STABLE Image-2 look &#183; static blurred silk fill, no morph.
        Root cause of Image1->Image2 glitch: clip-path:path() is fixed-pixel (160x240)
        so it misaligns at any other size + re-rasters async during Lenis scroll;
        combined with html.is-scrolling backdrop-filter on/off + .18s transition,
@@ -169,19 +193,19 @@
     .gold-link:not(.webgl-on)::before{display:none !important;}
     .gold-link > svg{position:absolute !important; inset:0 !important; width:100% !important; height:100% !important; z-index:1 !important; animation:none !important; transition:none !important; opacity:1 !important;}
     .gold-link canvas{display:block; backface-visibility:hidden;}
-    /* Frosted panels: keep blur always — the old html.is-scrolling {backdrop-filter:none; background:rgba(...,0.92)} hack
+    /* Frosted panels: keep blur always &#183; the old html.is-scrolling {backdrop-filter:none; background:rgba(...,0.92)} hack
        switched panels to opaque mid-scroll, causing the visible background-mask flash/tear between sections.
-       NOTE: removed transform:translateZ(0) — it forced every panel onto its own GPU layer, and the
+       NOTE: removed transform:translateZ(0) &#183; it forced every panel onto its own GPU layer, and the
        backdrop-filter on each layer sampled stale compositor content during Lenis scroll, causing the
        "background turning colour on every panel" glitch. */
-    /* PERF: GPU/CPU split — zero visual redesign.
+    /* PERF: GPU/CPU split &#183; zero visual redesign.
        LARGE panels (.wrap,.m-box,.a-box,.elle-card...) sit over flat near-black backgrounds:
        their frost was visually indistinguishable, yet each forced the GPU to re-blur a
        full-width surface EVERY frame during scroll = texture-memory climb + eviction (the
        "smooth 10-20s, then increasing jitter" pattern). They keep their translucent glass
        backgrounds with no blur.
        SMALL floats (.glass-link,.ce-photo-meta,.ref-photo-bar,.elle-dock-btn) genuinely show
-       frost over imagery, so they are NOT listed here — their exact original blur values from
+       frost over imagery, so they are NOT listed here &#183; their exact original blur values from
        the stylesheet apply, unchanged. Tiny surfaces = negligible GPU cost.
        Everything animated moves via transform/opacity (GPU compositor's job); the scroll
        engine, canvas embers and JS logic run on CPU. Each side does what it's best at. */
@@ -190,28 +214,29 @@
       -webkit-backdrop-filter:none;
       isolation:isolate;
     }
-    /* CONTACT FIX: keep .elle-card / .elle-more / .elle-stats frosted — removing
+    /* CONTACT FIX: keep .elle-card / .elle-more / .elle-stats frosted &#183; removing
        their blur made #10121a6b show as a flat dark background panel. */
      .nav-links a,.elle-dock-btn{backdrop-filter:none !important; -webkit-backdrop-filter:none !important; background:rgba(255,255,255,0.10) !important; border-color:rgba(255,255,255,0.14) !important}
-     /* hpreview kept original brown gradient (#ff7a1838 -> #08080c) — do not override, matches Image 2 */
-    /* Perf: retain only non-visual pauses (hide grain/cursor) — no backdrop removal.
+     /* hprekept original brown gradient (#ff7a1838 -> #08080c) &#183; do not override, matches Image 2 */
+    /* Perf: retain only non-visual pauses (hide grain/cursor) &#183; no backdrop removal.
        NOTE: all html.is-scrolling rules that changed connector / panel / text pixels
-       were removed — toggling backdrop-filter / will-change / backface / animation
+       were removed &#183; toggling backdrop-filter / will-change / backface / animation
        mid-scroll forced a re-raster on settle = the thin-then-filled connector morph
        + text shimmer. Grain + cursor are invisible overlays, safe to hide. */
-    /* html.is-scrolling .edge-word{will-change:transform} — removed (text glitch) */
+    /* html.is-scrolling .edge-word{will-change:transform} &#183; removed (text glitch) */
     /* FIX: hide grain instantly (no transition) during scroll so its last frame can't
        bleed through any backdrop-filter panel as the compositor repositions layers. */
+    .cursor-dot,.cursor-ring{display:none !important; opacity:0 !important; visibility:hidden !important;}
     html.is-scrolling .grain{opacity:0!important;visibility:hidden!important}
-    html.is-scrolling .cursor-dot,html.is-scrolling .cursor-ring{opacity:0!important; visibility:hidden!important}
+    html.is-scrolling .cursor-dot,.cursor-ring{display:none !important; opacity:0 !important; visibility:hidden !important;}
     /* JITTER FIX: freeze the silkWave drift mid-scroll. An infinitely-animating
        blurred + screen-blended + masked layer forces a re-composite every frame
        while Lenis moves the page = text shimmer/shake. Pausing it during scroll
        costs nothing visually (it resumes on settle) and removes the jitter.
        Lenis smoothness untouched. */
     html.is-scrolling .nameform-title:before{animation-play-state:paused !important;}
-    /* html.is-scrolling .gold-link svg{animation-play-state:paused} — removed: connector svg has no animation now */
-     /* hero-reference-cards: keep ONE stable frosted style — no lighter mid-scroll swap (that swap was a visible flash) */
+    /* html.is-scrolling .gold-link svg{animation-play-state:paused} &#183; removed: connector svg has no animation now */
+     /* hero-reference-cards: keep ONE stable frosted style &#183; no lighter mid-scroll swap (that swap was a visible flash) */
     @media (prefers-reduced-motion:reduce){
       .grain,#sparks,.hero-glow{display:none !important}
     }
@@ -232,34 +257,34 @@
       mix-blend-mode:screen;opacity:.55;
       -webkit-mask-image:radial-gradient(60% 55% at 50% 50%,#000 25%,transparent 80%);
       mask-image:radial-gradient(60% 55% at 50% 50%,#000 25%,transparent 80%)}
-    /* === HERO NAV — stick to hero only, small pill at starting left position === */
+    /* === HERO NAV · floating crimson frosted capsule with icons === */
     nav.top{
       position:absolute !important;
-      top:clamp(10px,2.2vw,20px) !important;
-      left:clamp(14px,2.2vw,22px) !important;
+      top:clamp(14px,2.2vw,24px) !important;
+      left:clamp(16px,2.4vw,28px) !important;
       right:auto !important;
-      z-index:5 !important;
+      z-index:10 !important;
       width:fit-content !important;
-      max-width:calc(100% - clamp(20px,5vw,40px)) !important;
-      gap:clamp(14px,1.6vw,20px) !important;
-      padding:0 !important;
+      max-width:calc(100% - clamp(24px,5vw,48px)) !important;
+      padding:6px 10px !important;
       justify-content:flex-start !important;
-      background:transparent !important;
-      backdrop-filter:none !important;
-      -webkit-backdrop-filter:none !important;
-      border:none !important;
-      border-radius:0 !important;
+      background:linear-gradient(135deg, rgba(46,12,16,.84), rgba(18,6,9,.90)) !important;
+      backdrop-filter:blur(18px) saturate(160%) !important;
+      -webkit-backdrop-filter:blur(18px) saturate(160%) !important;
+      border:1px solid rgba(255,90,70,.28) !important;
+      border-radius:999px !important;
+      box-shadow:0 12px 34px rgba(0,0,0,.55), 0 0 26px rgba(210,30,24,.22), inset 0 1px 0 rgba(255,165,145,.14) !important;
       transform:translateZ(0) !important;
       backface-visibility:hidden !important;
     }
-    /* hero nav stays transparent - no dark scrolled bar in hero */
+    /* hero nav keeps capsule style */
     nav.top.scrolled{
-      background:transparent !important;
-      backdrop-filter:none !important;
-      -webkit-backdrop-filter:none !important;
-      border:1px solid transparent !important;
+      background:linear-gradient(135deg, rgba(46,12,16,.84), rgba(18,6,9,.90)) !important;
+      backdrop-filter:blur(18px) saturate(160%) !important;
+      -webkit-backdrop-filter:blur(18px) saturate(160%) !important;
+      border:1px solid rgba(255,90,70,.28) !important;
     }
-    /* === Japanese-minimal typography (Mincho) — FUTURE / PORTFOLIO ===
+    /* === Japanese-minimal typography (Mincho) &#183; FUTURE / PORTFOLIO ===
        English words kept, rendered in Shippori Mincho (Japanese serif) with airy
        tracking. Positions, sizes and animations untouched. */
     .main-title{
@@ -267,8 +292,8 @@
       font-weight:500 !important;
       letter-spacing:.14em !important;
     }
-    /* PORTFOLIO runs 9 chars — set smaller + tighter so its final O never
-       touches the vertical THAK·ARAVIND strip (FUTURE keeps the airy size) */
+    /* PORTFOLIO runs 9 chars &#183; set smaller + tighter so its final O never
+       touches the vertical THAK&#183;ARAVIND strip (FUTURE keeps the airy size) */
     .main-title.w-long{font-size:clamp(2rem,5.3vw,4.35rem) !important; letter-spacing:.1em !important;}
     #loader .l-name{
       font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif !important;
@@ -280,20 +305,38 @@
       overflow:hidden !important;
       isolation:isolate !important;
     }
-    .a-box::before, .svc::before, .tool::before, .xp-row::before, .cert::before{
+    .a-box::before, .svc::before, .tool::before, .xp-row::before, .cert::before, .m-box::before{
       content:"";
       position:absolute;
       inset:-18%;
-      background:radial-gradient(520px 380px at 50% 30%, rgba(255,122,24,0.16), transparent 72%);
+      background:radial-gradient(520px 380px at 50% 30%, rgba(255,38,24,0.16), transparent 72%);
       opacity:0;
       transition:opacity .45s var(--ease);
       pointer-events:none;
       z-index:0;
       filter:blur(6px);
     }
-    .a-box:hover::before, .svc:hover::before, .tool:hover::before, .xp-row:hover::before, .cert:hover::before{ opacity:1; }
+    .a-box:hover::before, .svc:hover::before, .tool:hover::before, .xp-row:hover::before, .cert:hover::before, .m-box:hover::before{ opacity:1; }
+    /* Achieved treatment: hover glass + red glow for all cards */
+    .a-box:hover, .svc:hover, .tool:hover, .xp-row:hover, .cert:hover{
+      background:rgba(28,4,10,0.8) !important;
+      backdrop-filter:blur(10px) !important;
+      -webkit-backdrop-filter:blur(10px) !important;
+    }
+        /* hpreREMOVED by request: keep the hover glass on project cards, but no
+       floating OPEN? box. display:none overrides future-BLY98nfh.css + site.js's own
+       mouseenter handlers that add .on. Also kills its layer promotion (perf). */
+    .hpreview{display:none !important; opacity:0 !important; visibility:hidden !important; pointer-events:none !important; will-change:auto !important}
+    /* PROJECTS hover REMOVED by request &#183; project cards look identical always,
+       no hover tint/color shift/beam. Red silk wave backdrop untouched. */
+    .m-box:hover{background:#0a0a0d8c !important}
+    .m-box:hover .m-num{color:var(--dim2) !important}
+    .m-box:hover .m-title{color:var(--ink) !important}
+    .m-box:hover .m-meta{color:var(--dim2) !important}
+    .m-box:hover:after{opacity:0 !important; animation:none !important; display:none !important}
+    .m-box:after{display:none !important; opacity:0 !important; animation:none !important}
     .a-box > *, .svc > *, .xp-row > *, .cert > *{ position:relative; z-index:1; }
-    /* === Blurred streak backdrop for Experience & Certifications — matching Achieved/Toolbox vibe === */
+    /* === Blurred streak backdrop for Experience & Certifications &#183; matching Achieved/Toolbox vibe === */
     /* Uses same silk.jpg (identical to your 37f0f10c... jpg) as soft red light streak behind content */
     /* FIX: previous #experience > * + overflow:hidden broke edge-word (forced position:relative + clipped right:-.04em overflow) -> huge blank + left-sided "IFIED" */
     #experience, #certifications{
@@ -307,7 +350,7 @@
       position:absolute;
       inset:0;
       background:url("assets/silk.jpg?v=1") center 38% / cover no-repeat;
-      filter:blur(24px) brightness(.38) saturate(1.35) hue-rotate(25deg);
+      filter:blur(24px) brightness(.38) saturate(1.35) hue-rotate(4deg);
       opacity:.34;
       pointer-events:none;
       z-index:0;
@@ -315,7 +358,7 @@
       -webkit-mask-image:radial-gradient(78% 68% at 50% 32%, #000 22%, rgba(0,0,0,.55) 48%, transparent 78%);
       mask-image:radial-gradient(78% 68% at 50% 32%, #000 22%, rgba(0,0,0,.55) 48%, transparent 78%);
     }
-    /* only the content wrapper goes above the backdrop — NOT the edge-word (which must stay absolute on the right) */
+    /* only the content wrapper goes above the backdrop &#183; NOT the edge-word (which must stay absolute on the right) */
     #experience > .wrap, #certifications > .wrap{ position:relative; z-index:2; }
     /* restore edge-word to original right-aligned vertical style broken by previous generic selector */
     #experience .edge-word, #certifications .edge-word{
@@ -325,30 +368,38 @@
       top:50% !important;
       bottom:auto !important;
       writing-mode:vertical-rl !important;
-      /* let JS drive transform (parallax drift) — don't lock with !important */
+      /* let JS drive transform (parallax drift) &#183; don't lock with !important */
       transform:translateY(-50%);
       z-index:1 !important;
       overflow:clip;
       overflow-clip-margin:15px;
     }
-    /* every word in nav bar — separate pill-shaped glossy frosted, red, short gap */
-    .nav-links a{
-      padding:6px 12px !important;
-      border-radius:999px !important;
-      background:linear-gradient(135deg, rgba(255,255,255,0.14), rgba(255,255,255,0.06)) !important;
-      backdrop-filter:blur(16px) saturate(180%) !important;
-      -webkit-backdrop-filter:blur(16px) saturate(180%) !important;
-      border:1px solid rgba(255,255,255,0.14) !important;
-      box-shadow:0 8px 24px rgba(0,0,0,0.32), inset 0 1px 0 rgba(255,255,255,0.22), inset 0 -1px 0 rgba(255,255,255,0.06) !important;
-      color:#ff7a18 !important;
-      letter-spacing:.18em !important;
+    /* capsule nav items: icon + label + active ring */
+    nav.top .nav-links{display:flex;align-items:center;gap:4px !important;}
+    nav.top .nav-links a{
+      display:inline-flex !important;flex-direction:column !important;align-items:center !important;justify-content:center !important;gap:4px !important;
+      padding:6px 12px !important;border-radius:999px !important;
+      background:transparent !important;border:none !important;box-shadow:none !important;
+      backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
+      color:rgba(242,240,236,.72) !important;font-size:.54rem !important;letter-spacing:.15em !important;
+      position:relative;transition:color .25s ease,transform .25s ease !important;
     }
-    .nav-links a:after{ display:none !important; }
-    .nav-links a:hover, .nav-links a.on{
-      background:linear-gradient(135deg, rgba(255,255,255,0.18), rgba(255,255,255,0.09)) !important;
-      border-color:rgba(255,255,255,0.18) !important;
-      color:#ff7a18 !important;
-      transform:translateY(-1px);
+    nav.top .nav-links a .nav-ico{
+      width:28px;height:28px;display:grid;place-items:center;border-radius:50%;
+      border:1px solid transparent;transition:border-color .25s ease,background .25s ease,box-shadow .25s ease;
+    }
+    nav.top .nav-links a .nav-ico svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block}
+    nav.top .nav-links a:after{display:none !important;}
+    nav.top .nav-links a:hover{color:#fff !important;transform:translateY(-1px);}
+    nav.top .nav-links a.on{color:#fff !important;}
+    nav.top .nav-links a.on .nav-ico{
+      width:32px;height:32px;border-color:rgba(255,140,85,.78);
+      background:radial-gradient(circle, rgba(255,122,40,.28), rgba(255,60,30,.08));
+      box-shadow:0 0 16px rgba(255,100,45,.38);color:#ff9e5e;
+    }
+    nav.top .nav-links a.on::before{
+      content:"";position:absolute;bottom:1px;left:50%;transform:translateX(-50%);
+      width:4px;height:4px;border-radius:50%;background:#ff7a18;box-shadow:0 0 8px #ff7a18;
     }
      /* reverted: every section frosted undone - keep only My Vision/Mission (hero-reference-cards) frosted */
      /* === PERF (no visual change): containment + compositor hints to reduce repaint cost during scroll/record === */
@@ -358,32 +409,54 @@
      #sparks{contain:strict}
      .edge-word{contain:layout paint}
      .hero-bg,.hero-backdrop img{will-change:auto}
-     /* PERF: nav/footer frost stays constant — the old is-scrolling backdrop-removal
+     /* PERF: nav/footer frost stays constant &#183; the old is-scrolling backdrop-removal
         caused a visible frost flash on settle. Smoothness (Lenis) untouched. */
-      /* html.is-scrolling nav.top.scrolled, html.is-scrolling .footer-cards — removed */
+      /* html.is-scrolling nav.top.scrolled, html.is-scrolling .footer-cards &#183; removed */
      /* throttle grain jitter when tab hidden or reduced-motion */
      @media (prefers-reduced-motion:reduce){.grain{animation:none !important}}
-     /* === HERO SOCIAL DOCK — exact left side of My Mission tab, vertical (marked location) === */
+     /* === HERO ACTIONS: "+ View my work" pill + inline red-glow social capsule === */
+     .hero-actions{
+       display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:relative;margin-top:4px;
+     }
+     .hero-actions::after{
+       content:"";position:absolute;left:180px;top:50%;transform:translateY(-50%);
+       width:220px;height:76px;pointer-events:none;z-index:0;
+       background:radial-gradient(closest-side, rgba(215,24,24,.48), rgba(180,18,18,.16) 55%, transparent 100%);
+       filter:blur(14px);
+     }
+     .hero-actions .cta-btn{
+       position:relative;z-index:1;display:inline-flex;align-items:center;gap:12px;
+       padding:15px 30px;border-radius:999px 8px 8px 999px;
+       background:rgba(18,18,22,.88);border:1px solid rgba(255,255,255,.15);
+       font-family:var(--disp);font-size:.82rem;font-weight:600;letter-spacing:.02em;text-transform:none;color:#f2f0ec;
+       box-shadow:0 10px 28px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08);
+     }
+     .hero-actions .cta-btn .cta-plus{color:#ff453a;font-weight:500;font-size:1rem;line-height:1}
+     .hero-actions .cta-btn:hover{border-color:rgba(255,95,75,.55);color:#fff}
+     .hero-actions .cta-btn:hover span{color:#0d0e13}
+     .hero-actions .cta-btn:hover .cta-plus{color:#0d0e13}
      .hero-social-dock{
-       position:absolute;right:calc(min(52%,620px) + 16px);bottom:14px;z-index:6;
-       display:flex;flex-direction:column;align-items:center;gap:11px;pointer-events:auto;
+       position:relative;z-index:1;display:inline-flex;flex-direction:row;align-items:center;gap:8px;
+       padding:6px 10px;border-radius:8px 999px 999px 8px;
+       background:linear-gradient(135deg, rgba(110,18,20,.62), rgba(38,8,12,.82));
+       border:1px solid rgba(255,90,70,.34);
+       backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+       box-shadow:0 10px 28px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.12);
+       pointer-events:auto;
      }
-     .hero-social-dock .dock-line{width:1px;height:18px;background:rgba(255,255,255,.14);opacity:.9}
-     .hero-social-dot{width:8px;height:8px;border-radius:50%;background:rgba(242,240,236,.92);box-shadow:0 0 12px rgba(255,255,255,.25);flex:0 0 8px}
+     .hero-social-dock .dock-line,.hero-social-dot{display:none}
      .hero-social-btn{
-       width:46px;height:46px;display:grid;place-items:center;border-radius:14px;
-       background:rgba(16,18,26,.62);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);
-       border:1px solid rgba(255,255,255,.08);box-shadow:0 12px 26px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.06);
-       color:var(--ink);transition:transform .3s var(--ease),border-color .3s var(--ease),background .3s var(--ease),color .3s var(--ease);
+       width:36px;height:36px;display:grid;place-items:center;border-radius:50%;
+       background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
+       color:#f2f0ec;transition:transform .25s var(--ease),border-color .25s var(--ease),background .25s var(--ease),color .25s var(--ease);
      }
-     .hero-social-btn svg{width:20px;height:20px;fill:currentColor;display:block}
-     .hero-social-btn:hover{transform:translateY(-3px);border-color:rgba(255,122,24,.45);background:rgba(255,122,24,.08);color:var(--tint)}
+     .hero-social-btn svg{width:18px;height:18px;fill:currentColor;display:block}
+     .hero-social-btn:hover{transform:translateY(-2px);border-color:rgba(255,140,85,.7);background:rgba(255,122,24,.18);color:#fff}
      .hero-social-btn:focus-visible{outline:1px solid rgba(255,122,24,.6);outline-offset:2px}
      @media (max-width:860px){
-       .hero-social-dock{left:10px;right:auto;bottom:calc(118px + 14px);top:auto;transform:none;gap:9px}
-       .hero-social-dock .dock-line{height:12px}
-       .hero-social-btn{width:42px;height:42px;border-radius:12px}
-       .hero-social-btn svg{width:18px;height:18px}
+       .hero-social-dock{padding:5px 8px;gap:6px}
+       .hero-social-btn{width:34px;height:34px}
+       .hero-social-btn svg{width:16px;height:16px}
      }
       /* === FIX: Experience dates - left side middle of empty space (only #experience) === */
       #experience .xp-row{grid-template-columns:minmax(180px,1fr) minmax(0,3fr) auto !important;align-items:center !important;overflow:visible !important}
@@ -400,7 +473,7 @@
        }
 
     /* ===========================================================
-       MOBILE FRIENDLY — comprehensive visual fixes (860px & below)
+       MOBILE FRIENDLY &#183; comprehensive visual fixes (860px & below)
        Fixes: nav hidden at 1100px, hero masked image invisible/wrong,
        horizontal overflow, edge-word clipping, contact dock overflow,
        grid collapse, touch targets, iOS vh.
@@ -452,10 +525,10 @@
         white-space:nowrap;
       }
     }
-    /* phone: brand centered top, nav pills below brand — no overlap (fixes Image1 missing nav) */
+    /* phone: brand centered top, nav pills below brand &#183; no overlap (fixes Image1 missing nav) */
     @media (max-width:860px){
       nav.top{
-        top:44px !important;
+        top:14px !important;
         left:12px !important;
         right:12px !important;
         max-width:calc(100% - 24px) !important;
@@ -747,10 +820,10 @@
         right:auto !important;
         top:auto !important;
         flex-direction:row !important;
-        justify-content:center !important;
+        justify-content:flex-start !important;
         align-items:center !important;
         gap:12px !important;
-        margin:18px 0 0 0 !important;
+        margin:24px 0 0 0 !important;
         width:100% !important;
       }
       .elle-dock-dot{display:none !important}
@@ -815,11 +888,11 @@
     }
 
     /* ============================================================
-       PERF OPTIMIZATIONS — zero visual change, maximum compositor perf
+       PERF OPTIMIZATIONS &#183; zero visual change, maximum compositor perf
        ============================================================ */
 
     /* 1) will-change only on high-frequency animated elements.
-       NOTE: per-character promotion (.char-inner/.dc) removed — promoting every
+       NOTE: per-character promotion (.char-inner/.dc) removed &#183; promoting every
        letter to its own GPU layer caused subpixel shimmer during Lenis scroll
        (the text glitch). Chars animate via transform/opacity anyway; the browser
        promotes them for the animation duration automatically. */
@@ -838,7 +911,7 @@
 
     /* 3) Remove backdrop-filter from panels over near-opaque dark backgrounds.
           Panels keep their OWN stylesheet backgrounds (translucent over the
-          black .site-frame — visually identical to the old blur). Forcing a
+          black .site-frame &#183; visually identical to the old blur). Forcing a
           solid background here painted an extra navy layer on sections whose
           .wrap is designed transparent (e.g. the contact .elle-wrap). */
     .wrap{
@@ -849,10 +922,10 @@
       backdrop-filter:none !important;
       -webkit-backdrop-filter:none !important;
     }
-    /* 4) No backdrop toggling during scroll — every toggle was a settle-flash
+    /* 4) No backdrop toggling during scroll &#183; every toggle was a settle-flash
        (connector Image1->Image2 morph + panel flicker). Frost stays constant. */
 
-    /* 5) No animation pausing during scroll — pausing/resuming .glass-link svg and
+    /* 5) No animation pausing during scroll &#183; pausing/resuming .glass-link svg and
        grain mid-scroll produced the settle-jump. Grain/cursor hide above is enough. */
 
     /* 6) conic-gradient @property beam on .m-box:hover:after creates one GPU layer
@@ -860,7 +933,7 @@
     .m-box:not(:hover){will-change:auto !important;}
     .m-box:hover{will-change:transform !important;}
 
-    /* 7) Mobile: halve blur radii — mobile GPUs cannot sustain 24-30px blurs at 60fps */
+    /* 7) Mobile: halve blur radii &#183; mobile GPUs cannot sustain 24-30px blurs at 60fps */
     @media (max-width:860px){
       .hero-social-btn{
         backdrop-filter:blur(8px) saturate(130%) !important;
@@ -878,8 +951,8 @@
         backdrop-filter:blur(8px) saturate(120%) !important;
         -webkit-backdrop-filter:blur(8px) saturate(120%) !important;
       }
-      /* sparks already opacity:0.5 on mobile — reduce particle count handled in JS */
-      /* glass-link connectors: NO backdrop on mobile either — connector uses its own
+      /* sparks already opacity:0.5 on mobile &#183; reduce particle count handled in JS */
+      /* glass-link connectors: NO backdrop on mobile either &#183; connector uses its own
          masked silk fill (always blurry Image 2); backdrop re-blur caused the flash */
       .glass-link,.gold-link{
         backdrop-filter:none !important;
@@ -902,33 +975,29 @@
 
     /* 10) Font rendering on GPU: subpixel AA causes CPU-GPU sync on scroll */
     body{-webkit-font-smoothing:antialiased !important; font-smooth:always !important}
-    /* Text stays on ONE raster layer for the whole scroll — the old
+    /* Text stays on ONE raster layer for the whole scroll &#183; the old
        html.is-scrolling will-change:auto/backface-visibility swap forced every
        character (.char-inner/.dc/.edge-word/.reveal) to re-raster on settle =
        the text glitch. Lenis smoothness untouched. */
-    /* === 3D EXPERIENCE PACK (feat/3d-experience) — wrap, scroll-fx, sheen, nameform.
+    /* === 3D EXPERIENCE PACK (feat/3d-experience) &#183; wrap, scroll-fx, sheen, nameform.
        Small-layer transform/opacity/filter only; Lenis + site.js untouched. */
-    /* scroll-reactive connectors: glow peaks as the hourglass crosses viewport center.
-       PERF: --cg drives OPACITY (compositor) — the old brightness(calc()) inside
+    /* scroll-reactive connectors: glow peaks as the hourglass crosses port center.
+       PERF: --cg drives OPACITY (compositor) &#183; the old brightness(calc()) inside
        filter: re-rastered every connector on every scroll frame = text/pixel glitch.
        Filter stays static now; scale is compositor-only. */
     .gold-link{scale:calc(1 + .045*var(--cg,0));}
     .gold-link::after{filter:blur(7px) saturate(1.3);opacity:calc(.6 + .4*var(--cg,0));}
-    /* scroll-reactive edge words: DISABLED (2026-09-13 jitter fix).
-       The stroked (-webkit-text-stroke) edge text re-rastered on every
-       fractional translate/transform while Lenis scrolled = visible shake.
-       Edge words stay pinned at their CSS position now; scroll-fx.js no
-       longer writes --ew and site.js no longer writes inline transforms. */
-    .edge-word{translate:none !important;transform:translateY(-50%) !important;animation:none !important;will-change:auto !important;}
+    /* scroll-reactive edge words: gentle drift (translate composes with existing transforms) */
+    .edge-word{translate:0 calc(var(--ew,0)*44px);}
     /* white cursor sheen REMOVED (was the white-light bloom under the pointer
-       in screenshots) — cards keep their red ::before hover glow only */
-    /* nameform: standalone showcase — HORIZONTAL Mincho title centered,
+       in screenshots) &#183; cards keep their red ::before hover glow only */
+    /* nameform: standalone showcase &#183; HORIZONTAL Mincho title centered,
        horizontal reverse ribbon weave behind it */
     .nameform{position:relative;min-height:90svh;display:flex;flex-direction:column;justify-content:center;padding:9vh 0;overflow:clip;}
     .nameform-col{position:relative;width:fit-content;margin:0 auto;text-align:center;}
     /* WELCOME TO hugs the title's top-left (per annotation) */
     .nameform-kicker{position:absolute;left:2px;bottom:calc(100% + 20px);margin:0;text-align:left;white-space:nowrap;font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:700;font-size:.82rem;line-height:1;letter-spacing:.42em;color:var(--tint);text-transform:uppercase;}
-    /* WORLD hugs the title's bottom-right (per annotation) — scoped inside
+    /* WORLD hugs the title's bottom-right (per annotation) &#183; scoped inside
        the column so it tracks the title on every screen size */
     .nameform-col > p.nameform-world{position:absolute;right:2px;top:calc(100% + 20px);margin:0;text-align:right;white-space:nowrap;font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:700;font-size:.82rem;line-height:1;letter-spacing:.42em;color:var(--tint);text-transform:uppercase;z-index:2;}
     /* minimal 3D dust: tiny ember sparkles drifting in the section (CSS only,
@@ -937,12 +1006,12 @@
     @keyframes nfFloat{from{transform:translate3d(0,0,0);opacity:.12}50%{opacity:.85}to{transform:translate3d(14px,-28px,0);opacity:.2}}
     @media (prefers-reduced-motion:reduce){.nameform .nf-spark{display:none}}
     @media (max-width:860px){.nameform .nf-spark:nth-of-type(even){display:none}}
-    /* MY NAME title: the exact ABOUT edge-word treatment — hollow outline
+    /* MY NAME title: the exact ABOUT edge-word treatment &#183; hollow outline
        letters (transparent fill, 1px stroke) over the red silk glow.
        Horizontal + centered like the section, same stroke/glow recipe. */
     .nameform-title{position:relative;isolation:isolate;font-family:var(--sans);font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:.95;font-size:clamp(2.4rem,8.5vw,6.2rem);margin:0;text-wrap:balance;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.92);transform:translateZ(0);}
     .nameform-title:before{content:"";position:absolute;inset:-25px;z-index:-1;pointer-events:none;background:url("assets/silk.jpg?v=1") center/cover no-repeat;filter:hue-rotate(25deg) saturate(1.25) brightness(.9) blur(14px);mix-blend-mode:screen;opacity:.55;-webkit-mask-image:radial-gradient(120% 95% at 50% 50%,#000 55%,transparent 92%);mask-image:radial-gradient(120% 95% at 50% 50%,#000 55%,transparent 92%);animation:silkWave 9s ease-in-out infinite;}
-    /* wave: gentle translate-only drift on the silk — no scale/rotate, so the
+    /* wave: gentle translate-only drift on the silk &#183; no scale/rotate, so the
        layer never changes its raster size mid-scroll (scale/rotate forces a
        re-raster each frame = shimmer). Same visible drift, stable text. */
     @keyframes silkWave{
@@ -950,7 +1019,7 @@
       50%{transform:translate3d(1.6%,0,0);}
     }
     @media (prefers-reduced-motion: reduce){.nameform-title:before{animation:none !important;}}
-    /* T matches the rest — same hollow stroke, no special fill */
+    /* T matches the rest &#183; same hollow stroke, no special fill */
     .nameform-title .t-accent{font-style:normal;background:none;color:transparent;-webkit-text-fill-color:transparent;}
     @media (max-width:860px){
       .nameform{min-height:84svh;}
@@ -958,15 +1027,18 @@
     }
     #brandParticles{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none;}
     .nameform > *{position:relative;z-index:1;}
-    /* CONTACT DOCK REPLACEMENT (per annotation image): vertical side rail
-       -> horizontal centered row BELOW the left dark card.
-       Was: absolute right:-15px top:50% column overlapping card edge.
-       Now: static row centered under .elle-card (same 36px left offset as card). */
-    .elle-dock{position:relative !important;right:auto !important;top:auto !important;transform:none !important;flex-direction:row !important;justify-content:center !important;align-items:center !important;gap:12px !important;margin:20px 0 0 36px !important;width:auto !important;z-index:6;}
-    .elle-dock-dot{display:none !important;}
-    .elle-dock-stack{display:flex !important;flex-direction:row !important;gap:12px !important;}
     </style>
 
+  <link rel="stylesheet" href="assets/nav-cta-override.css?v=8"/>
+  <link rel="stylesheet" href="assets/hero-red.css?v=11"/>
+  <link rel="stylesheet" href="assets/welcome-cine.css?v=18"/>
+  <link rel="stylesheet" href="assets/contact-ez.css?v=17"/>
+  <link rel="stylesheet" href="assets/silk-panels.css?v=4"/>
+  <link rel="stylesheet" href="assets/experience-cards.css?v=6"/>
+  <link rel="stylesheet" href="assets/connector-flow.css?v=3"/>
+  <link rel="stylesheet" href="assets/projects-bento.css?v=1"/>
+  <link rel="stylesheet" href="assets/perf-all.css?v=3"/>
+  <link rel="stylesheet" href="assets/perf-lite.css?v=3"/>
 </head>
 <body data-section="0">
 
@@ -975,7 +1047,7 @@
   <div id="wipe" aria-hidden="true"><div class="wipe-circle" id="wipeCircle"></div></div>
 
   <div id="loader">
-    <div class="l-name">THAK ARAVIND — PORTFOLIO</div>
+    <div class="l-name">THAK ARAVIND &#183; PORTFOLIO</div>
     <div class="l-bar"><i id="lbar"></i></div>
     <div class="l-pct" id="lPct">00%</div>
   </div>
@@ -1000,7 +1072,7 @@
     var l=document.getElementById('loader');
     if(l && !l.classList.contains('done')){
       var p=document.getElementById('lPct');
-      if(p) p.textContent='LOADING…';
+      if(p) p.textContent='LOADING\u2026';
     }
   }, 800);
   </script>
@@ -1009,8 +1081,7 @@
   <div class="cursor-dot"></div>
   <div class="cursor-ring"></div>
 
-  <div class="site-frame">
-  <div class="hero-backdrop" aria-hidden="true"><img src="hero.webp?v=1" alt="" decoding="async" fetchpriority="low"/></div>
+  <div class="site-frame hr-frame">
   <div class="grain" id="grain" aria-hidden="true"></div>
   <script>
   /* film-grain: pre-baked SOFT fractal-style tile - mid-centered values + smoothing to match
@@ -1027,92 +1098,176 @@
   })();
   </script>
 
-  <nav class="top" id="topnav">
-    <div class="nav-links">
-      <a href="#top" class="on magnetic">Home</a>
-      <a href="#about" class="magnetic">About</a>
-      <a href="#skills" class="magnetic">Services</a>
-      <a href="#work" class="magnetic">Works</a>
-      <a href="#contact" class="magnetic">Contact</a>
-    </div>
-  </nav>
-
-  <header class="hero" id="top">
-    <img src="hero.png?v=2" alt="Thak Aravind — the future" class="hero-bg" id="heroImg" decoding="async" fetchpriority="high"/>
-    <div class="hero-glow"></div>
+  <header class="hero hero-red" id="top">
+    <!-- red editorial hero: crimson bloom + petal hints (hero-red-bg.jpg) · giant serif PORTFOLIO · dark-toned cutout portrait (hero-portrait.png, alpha matte of hero.png) -->
+    <div class="hr-bg" aria-hidden="true"></div>
+    <div class="hr-veil" aria-hidden="true"></div>
+    <div class="hero-glow" aria-hidden="true"></div>
     <canvas id="sparks" aria-hidden="true"></canvas>
 
-    <div class="hero-inner">
-      <div class="hero-content">
-        <div class="sub-title" id="subTitle">My</div>
-        <h1 class="main-title" id="mainTitle" data-chars>FU<span class="accent">T</span>URE</h1>
-        <p class="description" id="heroDesc" data-words>
-          I'm Aravind — a business analyst, certified project manager and Gen AI researcher building clear, useful experiences for the future.
-        </p>
-        <a href="#about" class="cta-btn magnetic"><span>Let's go</span></a>
-      </div>
-    </div>
-
-    <!-- HERO SOCIAL DOCK — exact left side of My Mission tab, downside vertical — GitHub / LinkedIn only -->
-    <div class="hero-social-dock" aria-label="Quick links — GitHub, LinkedIn">
-      <span class="hero-social-dot" aria-hidden="true"></span>
-      <span class="dock-line" aria-hidden="true"></span>
-      <a class="hero-social-btn magnetic" href="https://github.com/thakarvind/PORTFOLIO-WEBSITE" target="_blank" rel="noopener" aria-label="GitHub — PORTFOLIO-WEBSITE">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+    <div class="hr-top">
+      <a class="hr-brand" href="#top" aria-label="Creative Analyst — back to top">
+        <span>Creative</span>
+        <span>Analyst</span>
       </a>
-      <a class="hero-social-btn magnetic" href="https://www.linkedin.com/in/arvind-thak" target="_blank" rel="noopener" aria-label="LinkedIn — arvind-thak">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg>
+      <nav class="hr-nav" id="topnav" aria-label="Primary">
+        <div class="nav-links">
+          <a href="#work"><span>Work</span></a>
+          <a href="#about"><span>About</span></a>
+          <a href="#experience"><span>Experience</span></a>
+          <a href="#skills"><span>Skills</span></a>
+          <a href="#contact"><span>Contact</span></a>
+        </div>
+      </nav>
+      <a class="hr-connect magnetic" href="#contact">
+        <span>Let's connect</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
       </a>
     </div>
 
-    <div class="hero-reference-cards" aria-label="Mission and vision">
-      <div>
-        <strong>My mission</strong>
-        <span>Turn complex ideas into clear, useful digital experiences.</span>
-      </div>
-      <div>
-        <strong>My vision</strong>
-        <span>Build thoughtful technology for a smarter future.</span>
-      </div>
+    <div class="hr-title" aria-hidden="true">PORTFOLIO</div>
+
+    <img src="hero-portrait.png?v=6" alt="Portrait" class="hr-portrait" decoding="async" fetchpriority="high"/>
+
+    <div class="hr-left">
+      <p class="hr-kicker">Independent</p>
+      <h1 class="hr-role">
+        <span class="hr-role-a">Business Analyst</span>
+        <span class="hr-role-b">&amp; AI Researcher</span>
+      </h1>
+      <p class="hr-desc">A business analyst, agile project manager and Generative AI researcher turning messy data into clear decisions and useful products.</p>
+      <a class="hr-cta magnetic" href="#work">
+        <span>View my work</span>
+        <i class="hr-cta-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></i>
+      </a>
     </div>
 
+    <p class="hr-note">From messy data to clear decisions — I pair analytics and agile delivery with applied Generative AI to build products people actually use.</p>
+
+    <div class="hr-loc">
+      <div class="hr-loc-t">
+        <span>Based in India</span>
+        <span>Working worldwide</span>
+      </div>
+      <span class="hr-globe" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.1">
+          <circle cx="24" cy="24" r="15.5"/>
+          <ellipse cx="24" cy="24" rx="7" ry="15.5"/>
+          <path d="M8.5 24h31M11.6 15.8c3.9 2.1 7.9 3.1 12.4 3.1s8.5-1 12.4-3.1M11.6 32.2c3.9-2.1 7.9-3.1 12.4-3.1s8.5 1 12.4 3.1"/>
+        </svg>
+      </span>
+    </div>
   </header>
   </div>
 
   <div class="scroll-hint"><i></i>SCROLL</div>
 
-  <section class="nameform" id="nameform" aria-label="Thak Aravind">
-    <div class="nameform-col">
+  <section class="nameform wp-cine" id="nameform" aria-label="Thak Aravind — Portfolio">
+    <!-- cinematic welcome: user's modified poster (welcome-hero-figure.jpg, cleaned of baked text)
+         + giant blurred face from the user's own portrait baked into welcome-hero-bg.jpg
+         + live reveal of the extracted name lockup (welcome-name.png) -->
+    <div class="wp-bg" aria-hidden="true"></div>
+    <div class="wp-atmos" aria-hidden="true"></div>
+    <img class="wp-figure" src="assets/welcome-hero-figure.jpg?v=2" alt="" aria-hidden="true" decoding="async" loading="lazy"/>
+    <div class="wp-grade" aria-hidden="true"></div>
+    <div class="nameform-col wp-col">
       <p class="nameform-kicker">Welcome to</p>
-      <h2 class="nameform-title" id="nameformTitle"><span class="t-accent">T</span>HAK ARAVIND</h2>
-      <p class="nameform-world">World</p>
+      <h2 class="nameform-title wp-name" id="nameformTitle">
+        <span class="wp-sr">Thak Aravind</span>
+        <img class="wp-nameimg" src="assets/welcome-name.png?v=4" alt="" aria-hidden="true" decoding="async" loading="lazy"/>
+      </h2>
+      <p class="nameform-world">Portfolio</p>
     </div>
-    <i class="nf-spark" style="--sx:9%;--sy:24%;--d:0s;--t:9s"></i>
-    <i class="nf-spark" style="--sx:16%;--sy:64%;--d:-3s;--t:11s"></i>
-    <i class="nf-spark" style="--sx:28%;--sy:38%;--d:-5s;--t:8s"></i>
-    <i class="nf-spark" style="--sx:70%;--sy:26%;--d:-2s;--t:10s"></i>
-    <i class="nf-spark" style="--sx:82%;--sy:60%;--d:-6s;--t:12s"></i>
-    <i class="nf-spark" style="--sx:90%;--sy:40%;--d:-4s;--t:9s"></i>
-    <i class="nf-spark" style="--sx:48%;--sy:16%;--d:-7s;--t:10s"></i>
-    <i class="nf-spark" style="--sx:58%;--sy:78%;--d:-1s;--t:11s"></i>
   </section>
+  <script>
+  /* cinematic welcome reveal: arm hidden state, then play once when the slide enters view */
+  (function(){
+    try{
+      var nf=document.getElementById('nameform'); if(!nf) return;
+      nf.classList.add('wp-armed');
+      var go=function(){ nf.classList.add('is-in'); };
+      if('IntersectionObserver' in window){
+        var io=new IntersectionObserver(function(es){
+          for(var i=0;i<es.length;i++){ if(es[i].isIntersecting){ go(); io.disconnect(); break; } }
+        },{threshold:0.2});
+        io.observe(nf);
+      } else { go(); }
+    }catch(e){}
+  })();
+  </script>
+  <script>
+  /* welcome panel snap: after wheel / touch scrolling (up or down) settles with
+     the welcome card dominating the viewport, ease it into the perfect framed
+     position (card top aligned to its viewport gap). New input cancels at once. */
+  (function(){
+    try{
+      var nf=document.getElementById('nameform'); if(!nf) return;
+      var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var timer=null, raf=null, lock=false;
+      function gapOf(){ return parseFloat(getComputedStyle(nf).marginTop)||0; }
+      function settle(){
+        if(lock||document.hidden) return;
+        var r=nf.getBoundingClientRect(), vh=window.innerHeight||1;
+        var gap=gapOf();
+        var vis=Math.max(0, Math.min(vh, r.bottom) - Math.max(0, r.top));
+        var frac=vis / Math.max(1, Math.min(r.height, vh));
+        var mid=(r.top+r.bottom)/2, off=Math.abs(mid-vh/2);
+        if(frac < 0.45 || off > vh*0.42) return;      /* welcome not the main view → don't hold the user */
+        var want=Math.max(0, r.top + window.scrollY - gap);
+        var diff=want - window.scrollY;
+        if(Math.abs(diff) < 2 || Math.abs(diff) > vh*0.65) return;
+        if(reduce){ window.scrollTo(0, want); return; }
+        lock=true;
+        var start=window.scrollY, t0=performance.now();
+        var dur=Math.min(620, 260 + Math.abs(diff)*0.7);
+        function step(now){
+          var p=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-p,4);
+          window.scrollTo(0, start + diff*e);
+          if(p<1){ raf=requestAnimationFrame(step); }
+          else {
+            raf=null; lock=false;
+            /* soft bounce of the whole panel as it settles */
+            nf.classList.remove('wp-settle');
+            void nf.offsetWidth;
+            nf.classList.add('wp-settle');
+            setTimeout(function(){ nf.classList.remove('wp-settle'); }, 950);
+          }
+        }
+        raf=requestAnimationFrame(step);
+      }
+      window.addEventListener('scroll', function(){
+        if(lock) return;
+        clearTimeout(timer);
+        timer=setTimeout(settle, 160);
+      }, {passive:true});
+      ['wheel','touchstart','keydown','pointerdown'].forEach(function(ev){
+        window.addEventListener(ev, function(){
+          if(raf){ cancelAnimationFrame(raf); raf=null; }
+          lock=false;
+        }, {passive:true});
+      });
+    }catch(e){}
+  })();
+  </script>
+
+  <div class="scroll-cue" aria-hidden="true"><i></i><span>Scroll</span></div>
 
   <section class="blk" id="about">
-    <span class="edge-word">ABOUT</span>
+    <span class="edge-word" aria-hidden="true">ABOUT</span>
     <div class="wrap">
       <div class="blk-head reveal">
         <div>
-          <p class="label">01 — About</p>
+          <p class="label">01 &#9670; About</p>
           <h2>Messy in, <em>beautiful</em> out.</h2>
         </div>
-        <div class="side">DATA → DECISIONS<br/>INSIGHT → PRODUCT</div>
+        <div class="side">DATA &#183; DECISIONS<br/>INSIGHT &#183; PRODUCT</div>
       </div>
       <div class="reveal">
         <p class="statement">I take <span class="strike">messy numbers</span> and turn them into clear, beautiful insight, then wrap it in products people actually use.</p>
       </div>
       <div class="about-grid">
         <p class="about-copy reveal" data-d="1">
-          Data analyst, <b>project manager</b> and <b>Gen AI researcher</b> based in India. I've cleaned and modeled <b>100k+ rows</b> of real-world data, shipped dashboards that non-analysts can read, and coordinated delivery with <b>Agile &amp; Lean Six Sigma</b> discipline. Certified by Atlassian, Microsoft and AWS — curious by default.
+          Data analyst, <b>project manager</b> and <b>Gen AI researcher</b> based in India. I've cleaned and modeled <b>100k+ rows</b> of real-world data, shipped dashboards that non-analysts can read, and coordinated delivery with <b>Agile &amp; Lean Six Sigma</b> discipline. Certified by Atlassian, Microsoft and AWS &#183; curious by default.
         </p>
         <div class="stats reveal" data-d="2">
           <div class="stat"><b data-count="47" data-prefix="+" data-suffix="%">+47%</b><span>Faster reporting cycles</span></div>
@@ -1127,73 +1282,105 @@
   <div class="gold-link glass-link" aria-hidden="true"><svg viewBox="0 0 160 240" aria-hidden="true"><path d="M10 0C58 70 65 95 65 120C65 145 58 170 10 240L150 240C102 170 95 145 95 120C95 95 102 70 150 0Z" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1.5"/></svg></div>
 
   <section class="blk" id="experience">
-    <span class="edge-word">EXPERIENCE</span>
+    <span class="edge-word" aria-hidden="true">EXPERIENCE</span>
     <div class="wrap">
       <div class="blk-head reveal">
         <div>
-          <p class="label">02 — Experience</p>
+          <p class="label">02 &#9670; Experience</p>
           <h2>Where I've <em>shipped.</em></h2>
         </div>
-        <div class="side">2024 — 2025<br/>3 ROLES</div>
+        <div class="side">2024 - 2026<br/>4 ROLES</div>
       </div>
       <div class="xp-list">
-            <div class="xp-row reveal" data-modal data-num="01" data-tag="EXPERIENCE" data-stack="WEB3|MARKET RESEARCH|KOL PARTNERSHIPS" data-points="MARKET &amp; ECOSYSTEM RESEARCH FOR PARTNERSHIPS|ONBOARDED 4 KEY OPINION LEADERS|ENGAGEMENT METRICS TRACKED &amp; REPORTED" data-long="Conducted market and ecosystem research to identify strategic partnership opportunities within the Web3 community at MEXC — engaged and onboarded Key Opinion Leaders, analyzed engagement metrics and coordinated with internal teams to monitor collaboration performance.">
-              <i class="tl-dot"></i>
-              <div class="xp-when">Nov 2024 — Jun 2025</div>
-              <div>
-                <div class="xp-head">
-                  <img class="xp-logo" src="icons/mexc.svg" alt="MEXC" loading="lazy"/>
-                  <div>
-                    <h3 class="xp-role">Business Development — Web3 Ecosystem Partnership</h3>
-                    <div class="xp-org">MEXC (KOL)</div>
-                  </div>
-                </div>
-                <div class="xp-pts">
-                  <span>Conducted market and ecosystem research to identify strategic partnership opportunities within the Web3 community.</span>
-                  <span>Engaged and onboarded 4 Key Opinion Leaders to support community growth and partnership initiatives.</span>
-                  <span>Analyzed engagement metrics and coordinated with internal teams to monitor collaboration performance.</span>
-                </div>
+        <div class="xp-row reveal is-open" data-modal tabindex="0" aria-expanded="true" data-num="01" data-tag="EXPERIENCE" data-stack="DATA ANALYTICS|AI TOOLS|IMPACT REPORTING" data-points="ANALYZED PROGRAM DATA WITH AI-ASSISTED EDA|AI-ASSISTED INSIGHT GENERATION FOR IMPACT TEAMS|DATA-DRIVEN IMPACT REPORTING FOR PROGRAMS" data-long="Data Analytics with AI Internship at BharatCares (remote) &#183; analyzed social-impact program data with AI-assisted exploratory analysis, supported the impact team with AI-generated insight workflows and contributed to data-driven program reporting.">
+          <i class="tl-dot" aria-hidden="true"></i>
+          <span class="xp-vtitle">Data &amp; AI Analytics</span>
+          <span class="xp-idx" aria-hidden="true">01</span>
+          <img class="xp-mark" src="icons/bharatcares.png?v=1" alt="" aria-hidden="true"/>
+          <div class="xp-body">
+            <div class="xp-head">
+              <img class="xp-logo" src="icons/bharatcares.png?v=1" alt="BharatCares"/>
+              <div class="xp-id">
+                <h3 class="xp-role">Data Analytics with AI Internship</h3>
+                <div class="xp-org">BHARATCARES</div>
               </div>
-              <div class="xp-idx">01</div>
             </div>
-            <div class="xp-row reveal" data-d="1" data-modal data-num="02" data-tag="EXPERIENCE" data-stack="DATA ANALYSIS|AD CAMPAIGNS|COST OPTIMIZATION" data-points="REACH · ENGAGEMENT · CTR · CONVERSION ANALYSIS|COST-EFFECTIVENESS PATTERNS ACROSS CAMPAIGNS|~30% AD SPEND CUT — 2 CAMPAIGNS SUNSET" data-long="Data-driven analysis of multiple Superhero U ad campaigns during the Data Analytics Internship at Excelerate — built visual comparisons across campaign performance, identified cost-effectiveness patterns and recommended discontinuing two underperforming campaigns, resulting in ~30% cost reduction.">
-              <i class="tl-dot"></i>
-              <div class="xp-when">Jan 2025 — Feb 2025</div>
-              <div>
-                <div class="xp-head">
-                  <img class="xp-logo" src="icons/excelerate.svg" alt="Excelerate" loading="lazy"/>
-                  <div>
-                    <h3 class="xp-role">Data Analytics Internship</h3>
-                    <div class="xp-org">EXCELERATE</div>
-                  </div>
-                </div>
-                <div class="xp-pts">
-                  <span>Data-driven analysis of multiple Superhero U ad campaigns — reach, engagement, CTR and conversion.</span>
-                  <span>Built visual comparisons across campaign performance and identified cost-effectiveness patterns.</span>
-                  <span>Recommended discontinuing two underperforming campaigns, resulting in ~30% cost reduction.</span>
-                </div>
+            <div class="xp-when">Aug 2026 &#8211; Sep 2026</div>
+            <div class="xp-pts">
+              <span>Analyzed social-impact program data with AI-assisted exploratory data analysis.</span>
+              <span>Supported the impact team with AI-assisted insight generation workflows.</span>
+              <span>Contributed to data-driven program impact reporting.</span>
+            </div>
+            <span class="xp-more">View details <span aria-hidden="true">&#8599;</span></span>
+          </div>
+        </div>
+        <div class="xp-row reveal" data-d="1" data-modal tabindex="0" aria-expanded="false" data-num="02" data-tag="EXPERIENCE" data-stack="WEB3|MARKET RESEARCH|KOL PARTNERSHIPS" data-points="MARKET &amp; ECOSYSTEM RESEARCH FOR PARTNERSHIPS|ONBOARDED 4 KEY OPINION LEADERS|ENGAGEMENT METRICS TRACKED &amp; REPORTED" data-long="Conducted market and ecosystem research to identify strategic partnership opportunities within the Web3 community at MEXC &#183; engaged and onboarded Key Opinion Leaders, analyzed engagement metrics and coordinated with internal teams to monitor collaboration performance.">
+          <i class="tl-dot" aria-hidden="true"></i>
+          <span class="xp-vtitle">Web3 Partnerships</span>
+          <span class="xp-idx" aria-hidden="true">02</span>
+          <img class="xp-mark" src="icons/mexc.svg?v=1" alt="" aria-hidden="true"/>
+          <div class="xp-body">
+            <div class="xp-head">
+              <img class="xp-logo" src="icons/mexc.svg?v=1" alt="MEXC"/>
+              <div class="xp-id">
+                <h3 class="xp-role">Business Development &#8211; Web3 Ecosystem Partnership</h3>
+                <div class="xp-org">MEXC (KOL)</div>
               </div>
-              <div class="xp-idx">02</div>
             </div>
-            <div class="xp-row reveal" data-d="2" data-modal data-num="03" data-tag="EXPERIENCE" data-stack="AZURE|BOT SERVICE|NLP" data-points="NLP CHATBOT — RESPONSE TIME UP 40%|SERVERLESS STATIC WEB APP — LOAD TIME DOWN 50%|AZURE STORAGE RETRIEVAL &amp; COST OPTIMIZATION" data-long="Architected a cloud-based chatbot using Azure Bot Service and NLP during Microsoft's Future Ready Talent internship — developed a serverless static web app on Azure Static Web Apps and implemented Azure Storage Accounts to optimize retrieval speed and reduce costs.">
-              <i class="tl-dot"></i>
-              <div class="xp-when">May 2024 — Jun 2024</div>
-              <div>
-                <div class="xp-head">
-                  <img class="xp-logo" src="icons/microsoft.svg" alt="Microsoft" loading="lazy"/>
-                  <div>
-                    <h3 class="xp-role">Internship — Future Ready Talent</h3>
-                    <div class="xp-org">MICROSOFT</div>
-                  </div>
-                </div>
-                <div class="xp-pts">
-                  <span>Architected a cloud-based chatbot using Azure Bot Service and NLP, improving response time by 40%.</span>
-                  <span>Developed a serverless static web app on Azure Static Web Apps, reducing load time by 50%.</span>
-                  <span>Implemented Azure Storage Accounts to optimize retrieval speed and reduce costs.</span>
-                </div>
+            <div class="xp-when">Nov 2024 &#8211; Jun 2025</div>
+            <div class="xp-pts">
+              <span>Conducted market and ecosystem research to identify strategic partnership opportunities within the Web3 community.</span>
+              <span>Engaged and onboarded 4 Key Opinion Leaders to support community growth and partnership initiatives.</span>
+              <span>Analyzed engagement metrics and coordinated with internal teams to monitor collaboration performance.</span>
+            </div>
+            <span class="xp-more">View details <span aria-hidden="true">&#8599;</span></span>
+          </div>
+        </div>
+        <div class="xp-row reveal" data-d="2" data-modal tabindex="0" aria-expanded="false" data-num="03" data-tag="EXPERIENCE" data-stack="DATA ANALYSIS|AD CAMPAIGNS|COST OPTIMIZATION" data-points="REACH &#183; ENGAGEMENT &#183; CTR &#183; CONVERSION ANALYSIS|COST-EFFECTIVENESS PATTERNS ACROSS CAMPAIGNS|~30% AD SPEND CUT &#183; 2 CAMPAIGNS SUNSET" data-long="Data-driven analysis of multiple Superhero U ad campaigns during the Data Analytics Internship at Excelerate &#183; built visual comparisons across campaign performance, identified cost-effectiveness patterns and recommended discontinuing two underperforming campaigns, resulting in ~30% cost reduction.">
+          <i class="tl-dot" aria-hidden="true"></i>
+          <span class="xp-vtitle">Campaign Analytics</span>
+          <span class="xp-idx" aria-hidden="true">03</span>
+          <img class="xp-mark" src="icons/excelerate.svg?v=1" alt="" aria-hidden="true"/>
+          <div class="xp-body">
+            <div class="xp-head">
+              <img class="xp-logo" src="icons/excelerate.svg?v=1" alt="Excelerate"/>
+              <div class="xp-id">
+                <h3 class="xp-role">Data Analytics Internship</h3>
+                <div class="xp-org">EXCELERATE &#183; STAR PERFORMER</div>
               </div>
-              <div class="xp-idx">03</div>
             </div>
+            <div class="xp-when">Jan 2025 &#8211; Feb 2025</div>
+            <div class="xp-pts">
+              <span>Data-driven analysis of multiple Superhero U ad campaigns &#183; reach, engagement, CTR and conversion.</span>
+              <span>Built visual comparisons across campaign performance and identified cost-effectiveness patterns.</span>
+              <span>Recommended discontinuing two underperforming campaigns, resulting in ~30% cost reduction.</span>
+            </div>
+            <span class="xp-more">View details <span aria-hidden="true">&#8599;</span></span>
+          </div>
+        </div>
+        <div class="xp-row reveal" data-d="3" data-modal tabindex="0" aria-expanded="false" data-num="04" data-tag="EXPERIENCE" data-stack="AZURE|BOT SERVICE|NLP" data-points="NLP CHATBOT &#183; RESPONSE TIME UP 40%|SERVERLESS STATIC WEB APP &#183; LOAD TIME DOWN 50%|AZURE STORAGE RETRIEVAL &amp; COST OPTIMIZATION" data-long="Architected a cloud-based chatbot using Azure Bot Service and NLP during Microsoft's Future Ready Talent internship &#183; developed a serverless static web app on Azure Static Web Apps and implemented Azure Storage Accounts to optimize retrieval speed and reduce costs.">
+          <i class="tl-dot" aria-hidden="true"></i>
+          <span class="xp-vtitle">Azure &amp; NLP</span>
+          <span class="xp-idx" aria-hidden="true">04</span>
+          <img class="xp-mark" src="icons/microsoft.svg?v=1" alt="" aria-hidden="true"/>
+          <div class="xp-body">
+            <div class="xp-head">
+              <img class="xp-logo" src="icons/microsoft.svg?v=1" alt="Microsoft"/>
+              <div class="xp-id">
+                <h3 class="xp-role">Internship &#8211; Future Ready Talent</h3>
+                <div class="xp-org">MICROSOFT</div>
+              </div>
+            </div>
+            <div class="xp-when">May 2024 &#8211; Jun 2024</div>
+            <div class="xp-pts">
+              <span>Architected a cloud-based chatbot using Azure Bot Service and NLP, improving response time by 40%.</span>
+              <span>Developed a serverless static web app on Azure Static Web Apps, reducing load time by 50%.</span>
+              <span>Implemented Azure Storage Accounts to optimize retrieval speed and reduce costs.</span>
+            </div>
+            <span class="xp-more">View details <span aria-hidden="true">&#8599;</span></span>
+          </div>
+        </div>
+      </div>
       </div>
     </div>
   </section>
@@ -1201,35 +1388,34 @@
   <div class="gold-link glass-link" aria-hidden="true"><svg viewBox="0 0 160 240" aria-hidden="true"><path d="M10 0C58 70 65 95 65 120C65 145 58 170 10 240L150 240C102 170 95 145 95 120C95 95 102 70 150 0Z" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1.5"/></svg></div>
 
   <section class="blk" id="certifications">
-    <span class="edge-word">CERTIFIED</span>
+    <span class="edge-word" aria-hidden="true">CERTIFIED</span>
     <div class="wrap">
       <div class="blk-head reveal">
         <div>
-          <p class="label">03 — Certifications</p>
-          <h2>Signed &amp; <em>verified.</em></h2>
+          <p class="label">03 &#9670; Certifications</p>
+          <h2>Credentials, <em>on record.</em></h2>
         </div>
-        <div class="side">ATLASSIAN · MICROSOFT<br/>CSSC · AWS</div>
+        <div class="side">ATLASSIAN &#183; MICROSOFT<br/>CSSC &#183; AWS</div>
       </div>
       <div class="certs">
-            <div class="cert reveal" data-modal data-num="01" data-tag="CERTIFICATION" data-stack="AGILE|PROJECT MANAGEMENT|LINKEDIN LEARNING" data-points="AGILE FRAMEWORKS &amp; SCRUM|SPRINT PLANNING &amp; DELIVERY|TEAM CEREMONIES &amp; TRACKING" data-long="Atlassian Agile Project Management Professional Certificate — LinkedIn Learning, 2025. Covers agile frameworks, scrum ceremonies, sprint planning, prioritization and delivery tracking for modern product teams." data-href="https://www.linkedin.com/learning/certificates/ac6f2e5edec8e1aa36c502b578cf84dba5995ed6829aefe714f31300be377466/">
+            <div class="cert reveal" data-modal tabindex="0" data-num="01" data-tag="CERTIFICATION" data-stack="AGILE|PROJECT MANAGEMENT|LINKEDIN LEARNING" data-points="AGILE FRAMEWORKS &amp; SCRUM|SPRINT PLANNING &amp; DELIVERY|TEAM CEREMONIES &amp; TRACKING" data-long="Atlassian Agile Project Management Professional Certificate &#183; LinkedIn Learning, 2025. Covers agile frameworks, scrum ceremonies, sprint planning, prioritization and delivery tracking for modern product teams." data-href="https://www.linkedin.com/learning/certificates/ac6f2e5edec8e1aa36c502b578cf84dba5995ed6829aefe714f31300be377466/">
               <span>2025</span>
-              <b>Atlassian Agile Project Management Professional Certificate — LinkedIn Learning</b>
-              <a class="dual-link" data-web-href="https://www.linkedin.com/learning/certificates/ac6f2e5edec8e1aa36c502b578cf84dba5995ed6829aefe714f31300be377466/" data-app-href="linkedin://www.linkedin.com/learning/certificates/ac6f2e5edec8e1aa36c502b578cf84dba5995ed6829aefe714f31300be377466/" href="https://www.linkedin.com/learning/certificates/ac6f2e5edec8e1aa36c502b578cf84dba5995ed6829aefe714f31300be377466/" target="_blank" rel="noopener">VERIFY ↗</a>
+              <b>Atlassian Agile Project Management Professional Certificate &#183; LinkedIn Learning</b>
+              <a class="dual-link" data-web-href="https://www.linkedin.com/learning/certificates/ac6f2e5edec8e1aa36c502b578cf84dba5995ed6829aefe714f31300be377466/" data-app-href="linkedin://www.linkedin.com/learning/certificates/ac6f2e5edec8e1aa36c502b578cf84dba5995ed6829aefe714f31300be377466/" href="https://www.linkedin.com/learning/certificates/ac6f2e5edec8e1aa36c502b578cf84dba5995ed6829aefe714f31300be377466/" target="_blank" rel="noopener">VERIFY &#8599;</a>
             </div>
-            <div class="cert reveal" data-d="1" data-modal data-num="02" data-tag="CERTIFICATION" data-stack="BUSINESS ANALYSIS|MICROSOFT|LINKEDIN" data-points="REQUIREMENTS GATHERING|STAKEHOLDER COMMUNICATION|DATA-INFORMED DECISIONS" data-long="Career Essentials in Business Analysis — Microsoft × LinkedIn, 2025. Business analysis fundamentals: requirements gathering, stakeholder communication, process mapping and data-informed decision making." data-href="https://www.linkedin.com/learning/certificates/27b0cbce7ec2b043d408f9ed023c40fdfbcca5004ac3050313facfa78f74fc7d/">
+            <div class="cert reveal" data-d="1" data-modal tabindex="0" data-num="02" data-tag="CERTIFICATION" data-stack="BUSINESS ANALYSIS|MICROSOFT|LINKEDIN" data-points="REQUIREMENTS GATHERING|STAKEHOLDER COMMUNICATION|DATA-INFORMED DECISIONS" data-long="Career Essentials in Business Analysis &#183; Microsoft &#183; LinkedIn, 2025. Business analysis fundamentals: requirements gathering, stakeholder communication, process mapping and data-informed decision making." data-href="https://www.linkedin.com/learning/certificates/27b0cbce7ec2b043d408f9ed023c40fdfbcca5004ac3050313facfa78f74fc7d/">
               <span>2025</span>
-              <b>Career Essentials in Business Analysis — Microsoft × LinkedIn</b>
-              <a class="dual-link" data-web-href="https://www.linkedin.com/learning/certificates/27b0cbce7ec2b043d408f9ed023c40fdfbcca5004ac3050313facfa78f74fc7d/" data-app-href="linkedin://www.linkedin.com/learning/certificates/27b0cbce7ec2b043d408f9ed023c40fdfbcca5004ac3050313facfa78f74fc7d/" href="https://www.linkedin.com/learning/certificates/27b0cbce7ec2b043d408f9ed023c40fdfbcca5004ac3050313facfa78f74fc7d/" target="_blank" rel="noopener">VERIFY ↗</a>
+              <b>Career Essentials in Business Analysis &#183; Microsoft &#183; LinkedIn</b>
+              <a class="dual-link" data-web-href="https://www.linkedin.com/learning/certificates/27b0cbce7ec2b043d408f9ed023c40fdfbcca5004ac3050313facfa78f74fc7d/" data-app-href="linkedin://www.linkedin.com/learning/certificates/27b0cbce7ec2b043d408f9ed023c40fdfbcca5004ac3050313facfa78f74fc7d/" href="https://www.linkedin.com/learning/certificates/27b0cbce7ec2b043d408f9ed023c40fdfbcca5004ac3050313facfa78f74fc7d/" target="_blank" rel="noopener">VERIFY &#8599;</a>
             </div>
-            <div class="cert reveal" data-d="2" data-modal data-num="03" data-tag="CERTIFICATION" data-stack="LEAN SIX SIGMA|YELLOW BELT|AI" data-points="PROCESS IMPROVEMENT FUNDAMENTALS|WASTE REDUCTION METHODS|AI-ASSISTED QUALITY" data-long="Lean Six Sigma AI Yellow Belt — Sparen &amp; Gewinn (Council for Six Sigma Certification), 2024. Process improvement fundamentals, DMAIC workflow and AI-assisted quality methods.">
+            <div class="cert reveal" data-d="2" data-modal tabindex="0" data-num="03" data-tag="CERTIFICATION" data-stack="LEAN SIX SIGMA|YELLOW BELT|AI" data-points="PROCESS IMPROVEMENT FUNDAMENTALS|WASTE REDUCTION METHODS|AI-ASSISTED QUALITY" data-long="Lean Six Sigma AI Yellow Belt &#183; Sparen &amp; Gewinn (Council for Six Sigma Certification), 2024. Process improvement fundamentals, DMAIC workflow and AI-assisted quality methods.">
               <span>2024</span>
-              <b>Lean Six Sigma AI Yellow Belt — Sparen &amp; Gewinn (CSSC)</b>
-              <span class="c-empty"></span>
+              <b>Lean Six Sigma AI Yellow Belt &#183; Sparen &amp; Gewinn (CSSC)</b>
             </div>
-            <div class="cert reveal" data-d="3" data-modal data-num="04" data-tag="CERTIFICATION" data-stack="GENERATIVE AI|AWS|FOUNDATIONS" data-points="GEN AI &amp; LLM FOUNDATIONS|RESPONSIBLE AI USAGE|AWS AI SERVICES" data-long="Introduction to Generative AI — AWS, 2024. Foundations of generative AI, large language models, practical use cases and responsible AI usage on AWS." data-href="https://www.aws.training/">
+            <div class="cert reveal" data-d="3" data-modal tabindex="0" data-num="04" data-tag="CERTIFICATION" data-stack="GENERATIVE AI|AWS|FOUNDATIONS" data-points="GEN AI &amp; LLM FOUNDATIONS|RESPONSIBLE AI USAGE|AWS AI SERVICES" data-long="Introduction to Generative AI &#183; AWS, 2024. Foundations of generative AI, large language models, practical use cases and responsible AI usage on AWS." data-href="https://www.aws.training/">
               <span>2024</span>
-              <b>Introduction to Generative AI — AWS</b>
-              <a href="https://www.aws.training/" target="_blank" rel="noopener">VERIFY ↗</a>
+              <b>Introduction to Generative AI &#183; AWS</b>
+              <a href="https://www.aws.training/" target="_blank" rel="noopener">VERIFY &#8599;</a>
             </div>
           </div>
     </div>
@@ -1238,60 +1424,85 @@
   <div class="gold-link glass-link" aria-hidden="true"><svg viewBox="0 0 160 240" aria-hidden="true"><path d="M10 0C58 70 65 95 65 120C65 145 58 170 10 240L150 240C102 170 95 145 95 120C95 95 102 70 150 0Z" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1.5"/></svg></div>
 
   <section class="blk" id="work">
-    <span class="edge-word">PROJECTS</span>
+    <span class="edge-word" aria-hidden="true">PROJECTS</span>
     <div class="wrap">
       <div class="blk-head reveal">
         <div>
-          <p class="label">04 — Projects</p>
+          <p class="label">04 &#9670; Projects</p>
           <h2>Proof, not <em>promises.</em></h2>
         </div>
-        <div class="side">5 CASE STUDIES<br/>LIVE ON GITHUB</div>
+        <div class="side">4 FEATURED PROJECTS<br/>LIVE ON GITHUB</div>
       </div>
-      <div class="mosaic reveal">
-        <a data-web-href="https://github.com/thakarvind/UBER-NCR-data-analysis" data-app-href="github://thakarvind/UBER-NCR-data-analysis" class="dual-link m-box wide" href="https://github.com/thakarvind/UBER-NCR-data-analysis" target="_blank" rel="noopener"
+                  <div class="pj-bento reveal">
+        <a data-web-href="https://github.com/thakarvind/UBER-NCR-data-analysis" data-app-href="github://thakarvind/UBER-NCR-data-analysis" class="dual-link m-box pj-cell" href="https://github.com/thakarvind/UBER-NCR-data-analysis" target="_blank" rel="noopener" style="--pj-tint:236,236,240"
+           data-num="01" data-tag="DATA PROJECT"
            data-stack="SQL|POWER BI|EXCEL"
-           data-points="100K+ ROWS CLEANED & MODELED|15+ SQL QUERIES FOR DEMAND PATTERNS|DECISION-READY INTERACTIVE DASHBOARD"
-           data-long="Exploratory analysis of Uber pickups across the NCR region — from raw ride records to a dashboard stakeholders can navigate without hand-holding. Covers peak-hour demand, zone heat patterns and revenue-relevant segments.">
-          <div class="m-top"><span class="m-num">01</span><img class="m-logo" src="icons/uber.svg" alt="Uber"/></div>
-          <h3 class="m-title">Uber Pickup Data Analysis — NCR Region</h3>
-          <p class="m-desc">End-to-end EDA and interactive dashboard for 100k+ NCR ride bookings — cleaning, 15+ queries, decision-ready charts.</p>
-          <span class="m-meta">EDA · Dashboard — View ↗</span>
+           data-points="100K+ ROWS CLEANED &amp; MODELED|15+ SQL QUERIES FOR DEMAND PATTERNS|DECISION-READY INTERACTIVE DASHBOARD"
+           data-long="Exploratory analysis of Uber pickups across the NCR region &#183; from raw ride records to a dashboard stakeholders can navigate without hand-holding. Covers peak-hour demand, zone heat patterns and revenue-relevant segments.">
+          <span class="pj-bg" aria-hidden="true" style="background-image:url('assets/project-01-uber.jpg');background-size:auto 62%;background-repeat:no-repeat;background-color:#000;background-position:center 44%;filter:brightness(1.6) contrast(1.04)"></span>
+          <span class="pj-shade" aria-hidden="true"></span>
+          <span class="m-num pj-num" aria-hidden="true">01</span>
+          <img class="m-logo pj-logo" src="icons/uber.svg" alt="Uber"/>
+          <span class="pj-pill" aria-hidden="true"><b>+</b><span>SQL &#183; Power BI &#183; Excel</span><i>&#8599;</i></span>
+          <span class="pj-copy">
+            <h3 class="m-title pj-title">Uber Pickup Data Analysis</h3>
+            <p class="m-desc pj-desc">EDA and an interactive dashboard for 100k+ NCR ride bookings.</p>
+          </span>
         </a>
-        <a data-web-href="https://github.com/thakarvind/spotify-analysis-dashboard-" data-app-href="github://thakarvind/spotify-analysis-dashboard-" class="dual-link m-box wide" href="https://github.com/thakarvind/spotify-analysis-dashboard-" target="_blank" rel="noopener"
+        <a data-web-href="https://github.com/thakarvind/spotify-analysis-dashboard-" data-app-href="github://thakarvind/spotify-analysis-dashboard-" class="dual-link m-box pj-cell" href="https://github.com/thakarvind/spotify-analysis-dashboard-" target="_blank" rel="noopener" style="--pj-tint:36,210,120"
+           data-num="02" data-tag="DATA PROJECT"
            data-stack="POWER BI|PYTHON"
-           data-points="LISTENING-HISTORY PIPELINE|TOP ARTISTS · MOOD · PEAKS|CUSTOM VISUAL SYSTEM"
-           data-long="A listening-history explorer that turns raw streams into stories — top artists over time, mood swings by season and the exact hours the headphones go on.">
-          <div class="m-top"><span class="m-num">02</span><img class="m-logo" src="icons/spotify.svg" alt="Spotify"/></div>
-          <h3 class="m-title">Spotify Listening Dashboard</h3>
-          <p class="m-desc">Listening-history explorer surfacing top artists, mood swings and listening peaks through custom viz.</p>
-          <span class="m-meta">Viz · Analytics — View ↗</span>
+           data-points="LISTENING-HISTORY PIPELINE|TOP ARTISTS &#183; MOOD &#183; PEAKS|CUSTOM VISUAL SYSTEM"
+           data-long="A listening-history explorer that turns raw streams into stories &#183; top artists over time, mood swings by season and the exact hours the headphones go on.">
+          <span class="pj-bg" aria-hidden="true" style="background-image:url('assets/project-02-spotify.jpg')"></span>
+          <span class="pj-shade" aria-hidden="true"></span>
+          <span class="m-num pj-num" aria-hidden="true">02</span>
+          <img class="m-logo pj-logo" src="icons/spotify.svg" alt="Spotify"/>
+          <span class="pj-copy">
+            <h3 class="m-title pj-title">Spotify Listening Data Analysis</h3>
+            <p class="m-desc pj-desc">Top artists, mood swings and listening peaks in a custom viz.</p>
+          </span>
         </a>
-        <a data-web-href="https://github.com/thakarvind/Sovereign-Patch-Agent" data-app-href="github://thakarvind/Sovereign-Patch-Agent" class="dual-link m-box small" href="https://github.com/thakarvind/Sovereign-Patch-Agent" target="_blank" rel="noopener"
+        <a data-web-href="https://github.com/thakarvind/Sovereign-Patch-Agent" data-app-href="github://thakarvind/Sovereign-Patch-Agent" class="dual-link m-box pj-cell" href="https://github.com/thakarvind/Sovereign-Patch-Agent" target="_blank" rel="noopener" style="--pj-tint:255,122,24"
+           data-num="03" data-tag="AI AGENT"
            data-stack="ADK 2.2|MCP|SECURITY|AGENT SWARM"
-           data-points="MULTI-AGENT ORCHESTRATION — SECURITY GATE + SCANNER + PATCHER|SANDBOX COMPILER TESTS + CVE DB AUTO-UPGRADE|SECURE PR STAGING + HUMAN-IN-THE-LOOP + AUDIT TRAIL"
-           data-long="Sovereign Patch Agent — autonomous multi-agent swarm on Google ADK 2.2 + MCP that scans codebases for vulnerabilities, auto-patches breaking API changes via sandbox compiler tests, and stages secure Pull Requests with audit logs and human-in-the-loop approval.">
-          <div class="m-top"><span class="m-num">03</span><img class="m-logo" src="icons/shield.svg" alt="Sovereign"/></div>
-          <h3 class="m-title">Sovereign Patch Agent</h3>
-          <p class="m-desc">Autonomous swarm for vuln remediation — scans, auto-patches &amp; stages secure PRs via ADK 2.2 + MCP sandbox.</p>
-          <span class="m-meta">Agent Swarm · Security — View ↗</span>
+           data-points="MULTI-AGENT ORCHESTRATION &#183; SECURITY GATE + SCANNER + PATCHER|SANDBOX COMPILER TESTS + CVE DB AUTO-UPGRADE|SECURE PR STAGING + HUMAN-IN-THE-LOOP + AUDIT TRAIL"
+           data-long="Sovereign Patch Agent &#183; autonomous multi-agent swarm on Google ADK 2.2 + MCP that scans codebases for vulnerabilities, auto-patches breaking API changes via sandbox compiler tests, and stages secure Pull Requests with audit logs and human-in-the-loop approval.">
+          <span class="pj-bg" aria-hidden="true" style="background-image:url('assets/project-03-sovereign.png')"></span>
+          <span class="pj-shade" aria-hidden="true"></span>
+          <span class="m-num pj-num" aria-hidden="true">03</span>
+          <img class="m-logo pj-logo" src="icons/shield.svg" alt="Sovereign"/>
+          <span class="pj-copy">
+            <h3 class="m-title pj-title">Sovereign Patch Agent</h3>
+            <p class="m-desc pj-desc">Agent swarm that scans, patches and stages secure PRs.</p>
+          </span>
         </a>
-        <a data-web-href="https://github.com/thakarvind/wireshark-network-traffic-analysis" data-app-href="github://thakarvind/wireshark-network-traffic-analysis" class="dual-link m-box small" href="https://github.com/thakarvind/wireshark-network-traffic-analysis" target="_blank" rel="noopener"
+        <a data-web-href="https://github.com/thakarvind/wireshark-network-traffic-analysis" data-app-href="github://thakarvind/wireshark-network-traffic-analysis" class="dual-link m-box pj-cell" href="https://github.com/thakarvind/wireshark-network-traffic-analysis" target="_blank" rel="noopener" style="--pj-tint:64,140,255"
+           data-num="04" data-tag="SECURITY"
            data-stack="WIRESHARK|TCP/IP|DNS|TLS"
-           data-points="LIVE CAPTURE ANALYSIS|DNS · TCP/IP · TLS · QUIC|PROTOCOL BEHAVIOR BREAKDOWNS"
-           data-long="Packet-level investigation of everyday network chatter — DNS resolution chains, handshake timings and what QUIC changes under the hood, documented with annotated captures.">
-          <div class="m-top"><span class="m-num">04</span><img class="m-logo" src="icons/shield.svg" alt="Wireshark"/></div>
-          <h3 class="m-title">Network Traffic Analysis — Wireshark</h3>
-          <p class="m-desc">Live capture analysis of DNS, TCP/IP, TLS and QUIC behavior.</p>
-          <span class="m-meta">Security · Networks — View ↗</span>
+           data-points="LIVE CAPTURE ANALYSIS|DNS &#183; TCP/IP &#183; TLS &#183; QUIC|PROTOCOL BEHAVIOR BREAKDOWNS"
+           data-long="Packet-level investigation of everyday network chatter &#183; DNS resolution chains, handshake timings and what QUIC changes under the hood, documented with annotated captures.">
+          <span class="pj-bg" aria-hidden="true" style="background-image:url('assets/project-04-wireshark.png');filter:brightness(1.15);background-position:center 46%"></span>
+          <span class="pj-shade" aria-hidden="true"></span>
+          <span class="m-num pj-num" aria-hidden="true">04</span>
+          <img class="m-logo pj-logo" src="icons/shield.svg" alt="Wireshark"/>
+          <span class="pj-copy">
+            <h3 class="m-title pj-title">Network Traffic Analysis</h3>
+            <p class="m-desc pj-desc">DNS, TCP/IP, TLS and QUIC behavior from live captures.</p>
+          </span>
         </a>
-        <a data-web-href="https://github.com/thakarvind?tab=repositories" data-app-href="github://thakarvind?tab=repositories" class="dual-link m-box small" href="https://github.com/thakarvind?tab=repositories" target="_blank" rel="noopener"
+        <a data-web-href="https://github.com/thakarvind?tab=repositories" data-app-href="github://thakarvind?tab=repositories" class="dual-link m-box pj-cell pj-more" href="https://github.com/thakarvind?tab=repositories" target="_blank" rel="noopener" style="--pj-tint:255,255,255"
+           data-num="05" data-tag="OPEN SOURCE"
            data-stack="EVERYTHING ELSE"
-           data-points="10+ PUBLIC REPOSITORIES|DASHBOARDS · AGENTS · EXPERIMENTS|ALWAYS SOMETHING NEW"
-           data-long="The wider lab — dashboards, prompt-engineering experiments, automation scripts and whatever curiosity cooked up most recently.">
-          <div class="m-top"><span class="m-num">05</span></div>
-          <h3 class="m-title">More on GitHub</h3>
-          <p class="m-desc">10+ public repositories — dashboards, agents and experiments beyond the featured four.</p>
-          <span class="m-meta">All Repositories ↗</span>
+           data-points="10+ PUBLIC REPOSITORIES|DASHBOARDS &#183; AGENTS &#183; EXPERIMENTS|ALWAYS SOMETHING NEW"
+           data-long="The wider lab &#8212; dashboards, prompt-engineering experiments and automation scripts, with new work added regularly.">
+          <span class="pj-shade" aria-hidden="true"></span>
+          <span class="m-num pj-num" aria-hidden="true">05</span>
+          <span class="pj-copy">
+            <h3 class="m-title pj-title">More on GitHub</h3>
+            <p class="m-desc pj-desc">10+ public repositories &#183; dashboards, agents and experiments.</p>
+          </span>
+          <span class="pj-arrow" aria-hidden="true">&#8599;</span>
         </a>
       </div>
     </div>
@@ -1299,11 +1510,11 @@
 
     <div class="gold-link glass-link" aria-hidden="true"><svg viewBox="0 0 160 240" aria-hidden="true"><path d="M10 0C58 70 65 95 65 120C65 145 58 170 10 240L150 240C102 170 95 145 95 120C95 95 102 70 150 0Z" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1.5"/></svg></div>
   <section class="blk" id="achievements">
-    <span class="edge-word">ACHIEVED</span>
+    <span class="edge-word" aria-hidden="true">ACHIEVED</span>
     <div class="wrap">
       <div class="blk-head reveal">
         <div>
-          <p class="label">05 — Achieved</p>
+          <p class="label">05 &#9670; Achievements</p>
           <h2>Receipts, <em>on record.</em></h2>
         </div>
         <div class="side">GOOGLE &#215; KAGGLE<br/>EXCELERATE &#183; STAR PERFORMER</div>
@@ -1311,14 +1522,14 @@
       <div class="amosaic reveal">
         <div class="a-box wide">
           <span class="a-num">01</span>
-          <h3 class="a-title">5-Day AI Agents: Intensive Vibe Coding Course &#8212; Google &#215; Kaggle</h3>
+          <h3 class="a-title">5-Day AI Agents: Intensive Vibe Coding Course &#8212; Google &#215; Kaggle Hackathon</h3>
           <p class="a-desc">Selected into Google &amp; Kaggle&#8217;s flagship agents intensive &#8212; vibe-coding workflows, 10x-agent patterns, memory &amp; tool use, and a deployed capstone agent.</p>
           <span class="a-meta"><span>HACKATHON &#183; JUN 2026</span></span>
         </div>
         <div class="a-box wide">
           <span class="a-num">02</span>
           <h3 class="a-title">Excelerate &#8212; Data Analytics Virtual Internship (Star Performer)</h3>
-          <p class="a-desc">Analyzed 100k+ Superhero-U campaign rows, built comparison visuals and flagged two underperforming ad sets &#8212; ~30% spend cut, completed as a star performer.</p>
+          <p class="a-desc">Recognised as a Star Performer after analysing 100k+ Superhero-U campaign rows and flagging the underperforming ad sets behind a ~30% spend cut.</p>
           <span class="a-meta"><span>INTERNSHIP &#183; JAN&#8211;FEB 2025</span></span>
         </div>
       </div>
@@ -1327,14 +1538,14 @@
 <div class="gold-link glass-link" aria-hidden="true"><svg viewBox="0 0 160 240" aria-hidden="true"><path d="M10 0C58 70 65 95 65 120C65 145 58 170 10 240L150 240C102 170 95 145 95 120C95 95 102 70 150 0Z" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1.5"/></svg></div>
 
   <section class="blk" id="skills">
-    <span class="edge-word">STACK</span>
+    <span class="edge-word" aria-hidden="true">STACK</span>
     <div class="wrap">
       <div class="blk-head reveal">
         <div>
-          <p class="label">06 — Toolbox &amp; Services</p>
+          <p class="label">06 &#9670; Stack &amp; Services</p>
           <h2>The stack I <em>reach for.</em></h2>
         </div>
-        <div class="side">DATA · PM · GEN AI</div>
+        <div class="side">DATA &#183; PM &#183; GEN AI</div>
       </div>
       <div class="tools reveal">
         <span class="tool">SQL</span>
@@ -1348,19 +1559,19 @@
       </div>
       <div class="svc-grid">
         <div class="svc reveal">
-          <i>01 — BUSINESS ANALYTICS</i>
+          <i>01 &#9670; ANALYTICS</i>
           <h3>Business Analytics</h3>
-          <p>Turn raw data into clear business decisions — EDA, custom Jupyter/Python pipelines, KPI insight reports and stakeholder walkthroughs that feed straight into planning and delivery.</p>
+          <p>Turn raw data into clear business decisions &#183; EDA, custom Jupyter/Python pipelines, KPI insight reports and stakeholder walkthroughs that feed straight into planning and delivery.</p>
         </div>
         <div class="svc reveal" data-d="1">
-          <i>02 — DELIVERY</i>
+          <i>02 &#9670; DELIVERY</i>
           <h3>Project Management</h3>
-          <p>Planning, coordination and delivery tracking for work that needs structure — roadmaps, task prioritization, timeline tracking and team coordination.</p>
+          <p>Planning, coordination and delivery tracking for work that needs structure &#183; roadmaps, task prioritization, timeline tracking and team coordination.</p>
         </div>
         <div class="svc reveal" data-d="2">
-          <i>03 — GEN AI</i>
+          <i>03 &#9670; GEN AI</i>
           <h3>Prompt Engineering</h3>
-          <p>Prompts and Gen AI workflows that produce sharper, more reliable outputs — ChatGPT &amp; Gemini workflows, prompt evaluation, automation and summarization.</p>
+          <p>Prompts and Gen AI workflows that produce sharper, more reliable outputs &#183; ChatGPT &amp; Gemini workflows, prompt evaluation, automation and summarization.</p>
         </div>
       </div>
     </div>
@@ -1369,107 +1580,102 @@
   <div class="gold-link glass-link" aria-hidden="true"><svg viewBox="0 0 160 240" aria-hidden="true"><path d="M10 0C58 70 65 95 65 120C65 145 58 170 10 240L150 240C102 170 95 145 95 120C95 95 102 70 150 0Z" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1.5"/></svg></div>
 
   <section class="blk contact elle-contact" id="contact">
-    <span class="edge-word">CONTACT</span>
+    <span class="edge-word" aria-hidden="true">CONTACT</span>
     <div class="wrap elle-wrap">
-      <div class="reveal"><p class="label">07 — Contact</p></div>
+      <div class="reveal"><p class="label">07 &#9670; Contact</p></div>
 
-      <div class="elle-grid">
+      <div class="ez-frame reveal" data-d="1">
+        <div class="ez-inner">
 
-        <!-- LEFT : sage L-frame + dark card -->
-        <div class="elle-left reveal" data-d="1">
-          <div class="elle-sage-tab">this portfolio is by <b>Thak Aravind</b></div>
-          <div class="elle-card">
-            <span class="elle-x" aria-hidden="true">&#215;</span>
-
-            <div class="elle-avatar-row">
-              <img class="elle-avatar" src="assets/aravind-contact.webp" data-fallback="assets/aravind-contact.jpg" alt="Thak Aravind" loading="lazy" decoding="async" fetchpriority="low" onerror="this.src='hero.webp?v=1'"/>
-              <div class="elle-bubble">hi! let&#8217;s build<br/>something great.</div>
+          <div class="ez-stage">
+            <svg class="ez-bounds" viewBox="0 0 888 866" aria-hidden="true" preserveAspectRatio="none">
+              <path d="M50 0 H762"/>
+              <path d="M762 0 V585"/>
+              <path d="M50 0 V410 A22 22 0 0 1 72 388 H314 A54 54 0 0 1 368 442 V585"/>
+              <path d="M368 585 H762 V838 A22 22 0 0 1 740 860 H390 A22 22 0 0 1 368 838 Z"/>
+              <rect x="402" y="607" width="324" height="111" rx="16"/>
+              <rect x="402" y="738" width="324" height="94" rx="16"/>
+              <g class="faint">
+                <path d="M828 0 V866"/>
+                <path d="M62 520 C56 620 78 720 142 796"/>
+                <path d="M50 435 L112 498"/>
+              </g>
+              <rect class="redbar" x="402" y="697" width="128" height="6"/>
+            </svg>
+            <div class="ez-hero">
+              <h3 class="ez-title"><b>LET&#8217;S</b><span>work <em>together.</em></span></h3>
+              <span class="ez-hand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5V4.5a1.5 1.5 0 0 1 3 0V10m0-1V6a1.5 1.5 0 0 1 3 0v6.5c0 4-2.5 6.5-6 6.5-3 0-4.5-1.8-6-4.5l-1.5-2.8a1.4 1.4 0 0 1 2.4-1.4L8 13"/></svg></span>
+              <p class="ez-tag">OPEN FOR OPPORTUNITIES &#183; DATA &#183; DECISIONS &#183; PRODUCTS</p>
             </div>
-            <span class="elle-note">DROP A MESSAGE</span>
 
-            <div class="elle-loc">
-              <span class="elle-kicker">CURRENT LOCATION</span>
-              <h3>Hyderabad<br/><em>Telangana, India</em></h3>
+            <img class="ez-cutout" src="hero-portrait.png?v=6" alt="Thak Aravind" decoding="async"/>
+
+            <div class="ez-panel ez-connect">
+              <span class="ez-k">CONTACT</span>
+              <div class="ez-icons">
+                <a class="magnetic" href="mailto:thakarvind@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+                <a class="magnetic" href="tel:+919381047356" aria-label="Phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></a>
+                <a class="magnetic" href="https://github.com/thakarvind" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+                <a class="magnetic" aria-label="LinkedIn" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+              </div>
             </div>
 
-            <p class="elle-desc">a few months ago I was knee-deep in messy spreadsheets &#8212; now I ship dashboards that stakeholders read without hand-holding.</p>
-            <p class="elle-desc elle-muted">business analyst &#183; project manager &#183; gen AI researcher. certified by Atlassian, Microsoft &amp; AWS &#8212; curious by default.</p>
-
-            <div class="elle-links">
-              <a class="magnetic" href="mailto:thakarvind@gmail.com">thakarvind@gmail.com &#8599;</a>
-              <a class="magnetic" href="tel:+919381047356">+91 93810 47356</a>
-              <a class="magnetic" href="Thak_Aravind_Resume.pdf" target="_blank" rel="noopener">resume.pdf &#8599;</a>
-            </div>
-          </div>
-          <div class="elle-dock reveal" data-d="2" aria-label="Quick links">
-            <span class="elle-dock-dot" aria-hidden="true"></span>
-            <div class="elle-dock-stack">
-              <a class="elle-dock-btn dual-link magnetic" href="https://github.com/thakarvind" data-web-href="https://github.com/thakarvind" data-app-href="github://user?username=thakarvind" target="_blank" rel="noopener" aria-label="GitHub — Web / App">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-              </a>
-              <a class="elle-dock-btn dual-link magnetic" href="https://www.linkedin.com/in/arvind-thak" data-web-href="https://www.linkedin.com/in/arvind-thak" data-app-href="linkedin://in/arvind-thak" target="_blank" rel="noopener" aria-label="LinkedIn — Web / App">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg>
-              </a>
-              <a class="elle-dock-btn magnetic" href="Thak_Aravind_Resume.pdf" target="_blank" rel="noopener" aria-label="Resume">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm8 1.5V8h4.5L14 3.5zM8 12h8v1.6H8V12zm0 3.2h8v1.6H8v-1.6z"/></svg>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- RIGHT : tall photo card -->
-        <div class="elle-right reveal" data-d="2">
-          <div class="elle-photo">
-            <img class="elle-photo-img" src="assets/aravind-contact.webp" data-fallback="assets/aravind-contact.jpg" alt="Thak Aravind portrait" loading="lazy" decoding="async" fetchpriority="low" onerror="this.src='hero.webp?v=1'"/>
-            <div class="elle-photo-shade" aria-hidden="true"></div>
-                        <div class="elle-photo-overlay">
-              <span class="elle-brand">THAK ARAVIND</span>
-              <div class="elle-photo-meta">
-                <span>available for work</span>
-                <span>hyderabad, india</span>
+            <div class="ez-panels">
+              <div class="ez-panel">
+                <span class="ez-k">LOCATION</span>
+                <b class="ez-v">HYDERABAD</b>
+                <span class="ez-s">TELANGANA, INDIA</span>
+              </div>
+              <div class="ez-panel">
+                <span class="ez-k">NAME</span>
+                <div class="ez-row">
+                  <b class="ez-v">THAK ARAVIND</b>
+                  <span class="ez-sign">Aravind</span>
+                </div>
               </div>
             </div>
           </div>
-        </div>
 
+        </div>
       </div>
+      <p class="ez-legal">&#169; 2026 THAK ARAVIND &#183; HAND-BUILT WITH LENIS &amp; VANILLA JS &#183; HYDERABAD, INDIA</p>
 
     </div>
   </section>
 
   <footer>
-    <span>© 2026 THAK ARAVIND — PORTFOLIO</span>
-    <span class="f-status"><i class="f-pulse"></i>AVAILABLE FOR WORK · <b id="istClock">--:--:--</b>&nbsp;IST</span>
-    <span>BUILT WITH LENIS · VANILLA JS</span>
-    <span>DATA → DECISIONS → PRODUCTS</span>
+    <span>&copy; 2026 THAK ARAVIND &#183; PORTFOLIO</span>
+    <span class="f-status"><i class="f-pulse"></i>AVAILABLE FOR WORK &#183; <b id="istClock">--:--:--</b>&nbsp;IST</span>
+    <span>BUILT WITH LENIS &#183; VANILLA JS</span>
+    <span>DATA &#183; DECISIONS &#183; PRODUCTS</span>
   </footer>
 
   <div id="pmodal" aria-hidden="true">
     <div class="pm-back" id="pmBack"></div>
     <div class="pm-panel" role="dialog" aria-modal="true">
-      <button class="pm-close magnetic" id="pmClose">CLOSE ×</button>
+      <button class="pm-close magnetic" id="pmClose">CLOSE &#215;</button>
       <div class="pm-top">
         <span class="pm-num" id="pmNum">01</span>
         <img class="pm-logo" id="pmLogo" src="icons/shield.svg" alt=""/>
-        <span class="pm-tag"></span>
+        <span class="pm-tag" id="pmTag"></span>
       </div>
       <h3 class="pm-title" id="pmTitle"></h3>
       <p class="pm-long" id="pmLong"></p>
       <div class="pm-chips" id="pmChips"></div>
       <div class="pm-metrics" id="pmMetrics"></div>
-      <a class="pm-link pill solid magnetic" id="pmLink" href="https://github.com/thakarvind" target="_blank" rel="noopener">OPEN ON GITHUB ↗</a>
+      <a class="pm-link pill solid magnetic" id="pmLink" href="https://github.com/thakarvind" target="_blank" rel="noopener">OPEN ON GITHUB &#8599;</a>
     </div>
   </div>
 
-  <!-- PERF: defer Three.js (603KB) until gold-link near viewport; avoids startup jank during recording -->
+  <!-- PERF: defer Three.js (603KB) until gold-link near port; avoids startup jank during recording -->
   <script>
   (function(){
-    if(!window.__enableWebGLConnectors) return;
+    if(!window.__enableWebGLConnectors || window.__perfLite) return;
     var loaded=window.__threeLoaded===true;
     function load(){
       if(loaded||window.__threeLoaded) return; loaded=true; window.__threeLoaded=true;
       var s1=document.createElement('script'); s1.src='assets/three.min.js'; s1.defer=true;
-      s1.onload=function(){ var s2=document.createElement('script'); s2.src='assets/connectors.js?v=17'; s2.defer=true; document.body.appendChild(s2); };
+      s1.onload=function(){ var s2=document.createElement('script'); s2.src='assets/connectors.js?v=18'; s2.defer=true; document.body.appendChild(s2); };
       document.body.appendChild(s1);
     }
     window.__threeLoad=load;
@@ -1483,7 +1689,7 @@
       window.addEventListener('scroll', loadWhenScrolled, {passive:true});
       window.addEventListener('wheel', function(){ userScroll=true; loadWhenScrolled(); }, {passive:true});
       window.addEventListener('touchmove', function(){ userScroll=true; loadWhenScrolled(); }, {passive:true});
-      // no idle fallback - only load when gold-link near viewport to avoid 5s jank
+      // no idle fallback - only load when gold-link near port to avoid 5s jank
       document.addEventListener('visibilitychange', function(){ if(!document.hidden && !loaded && window.scrollY > window.innerHeight * .55) { var near=false; try{links.forEach(function(el){ if(el.getBoundingClientRect().top < innerHeight+900) near=true; });}catch(e){} if(near) load(); } });
     }catch(e){ load(); }
   })();
@@ -1501,7 +1707,7 @@
   })();
    </script>
    <script>
-    /* CONSOLIDATED PERF SCRIPT — single scroll listener replaces 3 scripts.
+    /* CONSOLIDATED PERF SCRIPT - single scroll listener replaces 3 scripts.
        Fixes: duplicate listeners (9 handlers -> 3), direct grain.style.display
        mutation causing reflow, nav MutationObserver firing on every class change.
        Grain/cursor hiding now via CSS (html.is-scrolling) - no DOM style writes. */
@@ -1526,7 +1732,8 @@
        var frame = document.querySelector('.site-frame');
        if(!nav || !frame) return;
        try{
-         if(nav.parentElement !== frame){
+         /* red hero: the top bar owns the nav inside header.hero (do not hoist it out) */
+         if(nav.parentElement !== frame && !nav.closest('.hr-top')){
            frame.insertBefore(nav, frame.firstChild);
          }
          if(frame.style.position !== 'relative' && getComputedStyle(frame).position === 'static'){
@@ -1540,7 +1747,7 @@
      document.addEventListener('visibilitychange', function(){
        if(document.hidden) html.classList.remove('is-scrolling');
        document.body.classList.toggle('tab-hidden', document.hidden);
-       if(window.__sparksSync) window.__sparksSync();
+       if(!document.hidden && !window.__sparksPaused && window.__sparksKick) window.__sparksKick();
      });
     /* --- Keep the ambient spark field running continuously --- */
      (function(){
@@ -1552,7 +1759,7 @@
        var io = new IntersectionObserver(function(entries){
          entries.forEach(function(en){
            window.__sparksHeroVisible = true;
-           if(window.__sparksSync) window.__sparksSync();
+           if(!document.hidden && !window.__sparksPaused && window.__sparksKick) window.__sparksKick();
            else {
              window.__sparksPaused = window.__startupSparksHold === true;
              if(window.__sparksKick) window.__sparksKick();
@@ -1582,5 +1789,31 @@
       });
     })();
     </script>
-</body>
+<script type="module" src="assets/anim-enhance.js?v=1"></script>
+<script>
+/* glass nav slider: follows the active link */
+(function(){
+  var wrap=document.querySelector('#topnav .nav-links');
+  if(!wrap) return;
+  var slider=wrap.querySelector('.nav-slider');
+  if(!slider) return;
+  function place(animate){
+    var on=wrap.querySelector('a.on')||wrap.querySelector('a');
+    if(!on) return;
+    if(!animate) slider.style.transition='none';
+    slider.style.left=on.offsetLeft+'px';
+    slider.style.top=on.offsetTop+'px';
+    slider.style.width=on.offsetWidth+'px';
+    slider.style.height=on.offsetHeight+'px';
+    if(!animate) requestAnimationFrame(function(){ slider.style.transition=''; });
+  }
+  place(false);
+  addEventListener('resize', function(){ place(false); });
+  addEventListener('load', function(){ place(false); });
+  var tick=false;
+  function soon(){ if(tick) return; tick=true; requestAnimationFrame(function(){ tick=false; place(true); }); }
+  addEventListener('scroll', soon, {passive:true});
+  new MutationObserver(soon).observe(wrap,{subtree:true,attributes:true,attributeFilter:['class']});
+})();
+</script></body>
 </html>

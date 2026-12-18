@@ -1,0 +1,438 @@
+/* ==========================================================================
+   CONTACT CARD "EZ" v7 - boundaries rendered 1:1 from the 888 x 866 SVG spec.
+
+   Canvas 888 x 866. Every visible hairline is drawn by `.ez-bounds`
+   (inline SVG, viewBox 0 0 888 866), so the geometry is exact:
+
+     Title panel   BLACK, borderless. Only its left border line x=50 exists
+                   (y 0..410); it is the left end of the card and rounds into
+                   the connect panel's top-left corner (r22, like the ref
+                   panel corner).
+     Photo         x 368..762, y 0..585. Only the right edge x=762 (0..585)
+                   is stroked.
+     Connect panel top y=388, top-left corner r22 (50,410 -> 72,388),
+                   flat top x 72..314, top-right arc r54 -> (368,442),
+                   right edge x=368 down to y=585 where it continues as the
+                   panels card left edge (one single continuous line).
+     Panels card   (368,585) -> (762,860); top-left and top-right corners
+                   SQUARE: left edge continues the connect right edge above,
+                   right edge continues the photo right edge above (one
+                   straight line x=762 from y=0 to y=838). Bottom corners r22.
+     TEAM card     rect (402,607) 324 x 111, rx16.
+     NAME card     rect (402,738) 324 x 94,  rx16.
+     Red bar       rect (402,697) 128 x 6, #c0262d.
+     Faint deco    vertical x=828 (0..866), arc M20 520 C14 620 40 720 100 790,
+                   diagonal M18 435 L80 498.
+
+   HTML elements below only provide fills + content at the same coordinates;
+   they carry NO borders so no stray/duplicate lines can appear.
+   ========================================================================== */
+
+.ez-contact .elle-wrap,
+.elle-contact .elle-wrap{
+  flex:1 1 auto;
+  width:100%;
+}
+
+/* ---- canvas: transparent positioning box, no frame, no bg, no silk ---- */
+.ez-frame{
+  position:relative;
+  width:min(100%, 600px);
+  margin:clamp(14px,2.2vw,24px) auto 0;
+  aspect-ratio:888 / 866;
+  container-type:inline-size;
+  --u:calc(100cqw / 888);   /* 1 SVG unit */
+  border:0;
+  border-radius:0;
+  background:none;
+  box-shadow:none;
+  overflow:visible;
+}
+.ez-inner{
+  position:absolute;
+  inset:0;
+  z-index:1;
+}
+.ez-stage{
+  position:relative;
+  width:100%;
+  height:100%;
+}
+
+/* ---- boundary overlay: the single source of truth for every line ---- */
+.ez-bounds{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:9;
+  pointer-events:none;
+  overflow:visible;
+}
+.ez-bounds path,
+.ez-bounds rect{
+  fill:none;
+  stroke:rgba(255,255,255,.17);
+  stroke-width:1.1;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  vector-effect:non-scaling-stroke;
+}
+.ez-bounds .faint path{
+  stroke:rgba(255,255,255,.08);
+  stroke-width:1;
+}
+.ez-bounds .redbar{
+  fill:#c0262d;
+  stroke:none;
+  filter:drop-shadow(0 0 6px rgba(192,38,45,.45));
+}
+
+/* ==========================================================================
+   1. TITLE PANEL - (50,0) -> (368,385), bottom-left radius 22
+   ========================================================================== */
+.ez-hero{
+  position:absolute;
+  left:calc(50 * var(--u));
+  top:0;
+  width:calc(318 * var(--u));
+  height:calc(385 * var(--u));
+  z-index:3;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  padding:calc(67 * var(--u)) calc(22 * var(--u)) calc(44 * var(--u)) calc(41 * var(--u));
+  border:0;
+  border-radius:0;
+  background:none;           /* black, borderless: only its left line exists (in SVG) */
+}
+.ez-title{
+  margin:0;
+  font-family:var(--sans, "Space Grotesk", sans-serif);
+  font-weight:700;
+  line-height:.84;
+  letter-spacing:-.01em;
+  white-space:nowrap;
+}
+.ez-title b{
+  display:block;
+  font-size:16.4cqw;
+  line-height:.84;
+  background:linear-gradient(180deg, #f7e7b0 8%, #d9b05a 48%, #8f6a25 92%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  color:#d9b05a;
+  filter:drop-shadow(0 2px 10px rgba(0,0,0,.45));
+}
+.ez-title span{
+  display:block;
+  margin-top:1.3cqw;
+  font-weight:300;
+  font-size:6.2cqw;
+  line-height:1;
+  color:rgba(242,240,236,.92);
+}
+.ez-title em{
+  font-family:var(--serif, "Instrument Serif", serif);
+  font-style:italic;
+}
+.ez-hand{
+  position:absolute;
+  left:77%;
+  top:69%;
+  width:6.2cqw;
+  height:6.2cqw;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.28);
+  display:grid;
+  place-items:center;
+  color:rgba(242,240,236,.85);
+}
+.ez-hand svg{
+  width:52%;
+  height:52%;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.6;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.ez-tag{
+  margin:auto 0 0;
+  max-width:74%;
+  font-family:var(--mono, "JetBrains Mono", monospace);
+  font-size:clamp(.36rem, .88cqw, .52rem);
+  letter-spacing:.2em;
+  line-height:1.85;
+  color:rgba(242,240,236,.52);
+  text-transform:uppercase;
+}
+
+/* ==========================================================================
+   2. PHOTO - (368,0) -> (762,585)
+   ========================================================================== */
+.ez-cutout{
+  position:absolute;
+  left:calc(368 * var(--u));
+  top:0;
+  width:calc(394 * var(--u));
+  height:calc(585 * var(--u));
+  z-index:2;
+  object-fit:cover;
+  object-position:center top;
+  pointer-events:none;
+  user-select:none;
+  -webkit-user-drag:none;
+  filter:drop-shadow(0 18px 40px rgba(0,0,0,.55)) saturate(.95) contrast(1.03);
+}
+
+/* ==========================================================================
+   3. CONNECT PANEL - (18,388) -> (366,860); fill only, outline is in SVG.
+      Top-left arc r82, top-right arc r54, fill fades out toward the bottom
+      so no un-stroked hard edge appears below the y=585 boundary.
+   ========================================================================== */
+.ez-panel.ez-connect{
+  position:absolute;
+  left:calc(50 * var(--u));      /* left edge aligned with the title's left line */
+  top:calc(388 * var(--u));
+  width:calc(318 * var(--u));    /* 50 -> 368: right edge = panels card left edge */
+  height:calc(472 * var(--u));
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:calc(18 * var(--u));
+  border:0;
+  border-radius:calc(22 * var(--u)) calc(54 * var(--u)) 0 0;
+  background:none;           /* black, borderless: only its boundary lines (in SVG) */
+  box-shadow:none;
+}
+.ez-connect .ez-k{ text-align:center; }
+.ez-connect .ez-icons{
+  flex-direction:column;
+  gap:calc(25 * var(--u));
+  margin-top:calc(21 * var(--u));
+}
+
+/* ==========================================================================
+   4. PANELS CARD - (368,585) -> (775,860) r22
+      TEAM card (402,607) 324 x 111 r16  |  NAME card (402,738) 324 x 94 r16
+   ========================================================================== */
+.ez-panels{
+  position:absolute;
+  left:calc(368 * var(--u));
+  top:calc(585 * var(--u));
+  width:calc(394 * var(--u));     /* 368 -> 762: right edge = photo right edge */
+  height:calc(275 * var(--u));
+  z-index:4;
+  border:0;
+  border-radius:0 0 calc(22 * var(--u)) calc(22 * var(--u));
+  background:rgba(9,7,8,.82);
+  padding:0;
+  box-shadow:none;
+}
+.ez-panels .ez-panel{
+  position:absolute;
+  left:calc(34 * var(--u));      /* 402 - 368 */
+  width:calc(324 * var(--u));
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:0 calc(15 * var(--u));
+  border:0;
+  border-radius:calc(16 * var(--u));
+  background:rgba(255,255,255,.028);
+  box-shadow:none;
+}
+.ez-panels .ez-panel:nth-child(1){
+  top:calc(22 * var(--u));       /* 607 - 585 */
+  height:calc(111 * var(--u));
+}
+.ez-panels .ez-panel:nth-child(2){
+  top:calc(153 * var(--u));      /* 738 - 585 */
+  height:calc(94 * var(--u));
+}
+.ez-row{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:1.4cqw;
+}
+.ez-k{
+  display:block;
+  font-family:var(--mono, "JetBrains Mono", monospace);
+  font-size:clamp(.4rem, .9cqw, .56rem);
+  letter-spacing:.26em;
+  color:rgba(242,240,236,.5);
+  text-transform:uppercase;
+}
+.ez-v{
+  display:block;
+  margin-top:.7cqw;
+  font-family:var(--sans, "Space Grotesk", sans-serif);
+  font-size:clamp(.72rem, 2.7cqw, 1.5rem);
+  font-weight:600;
+  letter-spacing:.14em;
+  line-height:1.05;
+  color:#f2f0ec;
+}
+.ez-row .ez-v{
+  margin-top:.7cqw;
+  font-size:clamp(.64rem, 2.35cqw, 1.3rem);
+  letter-spacing:.1em;
+}
+.ez-s{
+  display:block;
+  margin-top:.35cqw;
+  font-family:var(--mono, "JetBrains Mono", monospace);
+  font-size:clamp(.4rem, .9cqw, .56rem);
+  letter-spacing:.18em;
+  color:rgba(242,240,236,.55);
+}
+.ez-sign{
+  display:block;
+  margin-top:0;
+  font-family:"Brush Script MT","Segoe Script","Lucida Handwriting",cursive;
+  font-size:clamp(.85rem, 2.5cqw, 1.45rem);
+  line-height:1;
+  color:#e9ddc7;
+  transform:rotate(-3deg);
+  transform-origin:right center;
+  white-space:nowrap;
+}
+
+/* connect icons */
+.ez-icons{ display:flex; gap:2cqw; margin-top:1.6cqw; }
+.ez-icons a{
+  display:grid;
+  place-items:center;
+  width:calc(74 * var(--u));
+  height:calc(74 * var(--u));
+  border-radius:calc(14 * var(--u));
+  border:1px solid rgba(255,255,255,.16);
+  background:rgba(255,255,255,.04);
+  color:rgba(242,240,236,.85);
+  transition:color .3s ease, border-color .3s ease, background .3s ease, transform .3s ease;
+}
+.ez-icons a:hover{
+  color:#fff;
+  border-color:rgba(231,200,120,.55);
+  background:rgba(231,200,120,.1);
+  transform:translateY(-2px);
+}
+.ez-icons a[aria-disabled="true"]{ opacity:.45; cursor:default; }
+.ez-icons a[aria-disabled="true"]:hover{
+  color:rgba(242,240,236,.85);
+  border-color:rgba(255,255,255,.16);
+  background:rgba(255,255,255,.04);
+  transform:none;
+}
+.ez-icons svg{
+  width:48%;
+  height:48%;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.7;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+/* micro legal line under the frame */
+.ez-legal{
+  margin:12px auto 0;
+  text-align:center;
+  font-family:var(--mono, "JetBrains Mono", monospace);
+  font-size:.44rem;
+  letter-spacing:.24em;
+  color:rgba(242,240,236,.26);
+  text-transform:uppercase;
+}
+
+/* ---- narrow / portrait : stack in reading order, self-contained cards ---- */
+@media (max-width: 720px){
+  .ez-frame{
+    aspect-ratio:auto;
+    width:100%;
+  }
+  .ez-bounds{ display:none; }
+  .ez-inner{
+    position:relative;
+    inset:auto;
+  }
+  .ez-stage{
+    height:auto;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .ez-hero{
+    position:relative;
+    left:auto;
+    top:auto;
+    width:auto;
+    height:auto;
+    order:1;
+    padding:22px 18px 18px;
+    border:1px solid rgba(255,255,255,.13);
+    border-radius:18px;
+  }
+  .ez-title b{ font-size:46px; }
+  .ez-title span{ font-size:23px; margin-top:4px; }
+  .ez-hand{ left:auto; right:14px; top:46%; width:32px; height:32px; }
+  .ez-tag{ margin-top:16px; max-width:80%; }
+  .ez-cutout{
+    position:static;
+    order:2;
+    align-self:center;
+    width:auto;
+    height:300px;
+    object-fit:contain;
+  }
+  .ez-panel.ez-connect{
+    position:static;
+    width:auto;
+    height:auto;
+    order:3;
+    border:1px solid rgba(255,255,255,.13);
+    border-radius:20px;
+    padding:16px 12px;
+    background:rgba(9,7,8,.82);
+  }
+  .ez-connect .ez-icons{
+    flex-direction:row;
+    gap:10px;
+    margin-top:10px;
+  }
+  .ez-icons a{ width:40px; height:40px; border-radius:9px; }
+  .ez-panels{
+    position:static;
+    width:auto;
+    height:auto;
+    order:4;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    padding:10px;
+    border:1px solid rgba(255,255,255,.13);
+    border-radius:20px;
+  }
+  .ez-panels .ez-panel{
+    position:static;
+    width:auto;
+    height:auto;
+    padding:10px 12px;
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:12px;
+    justify-content:flex-start;
+  }
+  .ez-v{ font-size:19px; margin-top:4px; }
+  .ez-row .ez-v{ font-size:17px; }
+  .ez-k{ font-size:.52rem; }
+}
+
+/* ---- reduced motion ---- */
+@media (prefers-reduced-motion: reduce){
+  .ez-icons a{ transition:none; }
+}

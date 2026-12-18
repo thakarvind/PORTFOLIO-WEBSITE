@@ -1,0 +1,346 @@
+/* ==========================================================================
+   CINEMATIC WELCOME — 2nd slide (welcome / nameform) · CARD EDITION
+   The welcome is a definite rounded CARD (same 600px max width as the contact
+   card) sitting on the black page, not a full-bleed panel:
+   - foreground figure  : user's modified poster (assets/welcome-hero-figure.jpg, typography removed)
+   - giant blurred face : user's own portrait (baked into assets/welcome-hero-bg.jpg, RDJ-poster style)
+   - live name lockup   : extracted from the user's poster (assets/welcome-name.png) with reveal
+   - definite boundary  : crisp inset hairline ring + rounded clipping, imagery
+                          never fades into the surrounding black ("no black clouds").
+   Scoped under .wp-cine so the original inline nameform styles stay untouched for rollback.
+   ========================================================================== */
+
+.wp-cine.nameform{
+  --wp-gap:clamp(8px, 0.9vw, 16px);    /* slim distance ONLY top & bottom */
+  position:relative;
+  display:block;
+  width:100%;                           /* edge to edge: no space left / right */
+  height:calc(100vh - 2 * var(--wp-gap));
+  height:calc(100svh - 2 * var(--wp-gap));
+  min-height:380px;
+  aspect-ratio:auto;
+  margin:var(--wp-gap) 0;
+  padding:0;
+  border:0;
+  border-radius:clamp(14px, 1.6vw, 26px);
+  overflow:hidden;             /* clips every layer to the rounded boundary */
+  background:#03050b;
+  isolation:isolate;
+  container-type:inline-size;
+  box-shadow:0 34px 80px -24px rgba(0,0,0,.85);
+}
+
+/* definite rounded hairline boundary — drawn above every layer */
+.wp-cine.nameform::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:9;
+  border-radius:inherit;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.17);
+  pointer-events:none;
+}
+
+/* ---- layer 0 : ambient hall + giant blurred face (baked) ---- */
+.wp-cine > .wp-bg{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  border-radius:inherit;
+  background:#03050b url("welcome-hero-bg.jpg?v=2") 86% 16% / cover no-repeat;
+  pointer-events:none;
+}
+
+/* ---- layer 1 : volumetric beams + bokeh embers on the dark flanks ---- */
+.wp-cine > .wp-atmos{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 7% 74%, rgba(255,186,120,.50) 0, rgba(255,150,80,.22) 10px, rgba(255,120,60,.07) 26px, transparent 46px),
+    radial-gradient(circle at 13% 63%, rgba(96,160,255,.55) 0, rgba(70,130,255,.24) 8px, rgba(60,110,255,.07) 22px, transparent 40px),
+    radial-gradient(circle at 4% 86%, rgba(220,60,70,.40) 0, rgba(200,50,60,.15) 9px, transparent 30px),
+    radial-gradient(circle at 18% 83%, rgba(255,210,150,.42) 0, rgba(255,180,110,.16) 7px, transparent 25px),
+    radial-gradient(circle at 91% 70%, rgba(255,186,120,.34) 0, rgba(255,150,80,.14) 10px, transparent 38px),
+    radial-gradient(circle at 84% 82%, rgba(92,156,255,.36) 0, rgba(70,130,255,.14) 8px, transparent 28px),
+    radial-gradient(circle at 22% 55%, rgba(90,150,255,.20) 0, rgba(90,150,255,.07) 14px, transparent 46px);
+  filter:blur(.6px);
+  opacity:.92;
+}
+.wp-cine > .wp-atmos::before{
+  content:"";
+  position:absolute;
+  inset:-12%;
+  background:
+    linear-gradient(112deg, transparent 34%, rgba(92,150,255,.16) 43%, rgba(150,196,255,.06) 47%, transparent 52%),
+    linear-gradient(63deg, transparent 58%, rgba(86,136,255,.12) 66%, rgba(120,170,255,.04) 69%, transparent 75%),
+    linear-gradient(128deg, transparent 18%, rgba(80,130,240,.10) 26%, rgba(140,185,255,.04) 29%, transparent 34%);
+  mix-blend-mode:screen;
+  animation:wpBeam 11s ease-in-out infinite alternate;
+}
+@keyframes wpBeam{
+  from{opacity:.72; transform:translate3d(-.6%,0,0);}
+  to{opacity:1; transform:translate3d(.6%,0,0);}
+}
+
+/* ---- layer 2 : sharp figure (clean plate of the user's poster) ---- */
+.wp-cine > .wp-figure{
+  position:absolute;
+  left:50%;
+  bottom:0;
+  z-index:2;
+  width:auto;
+  max-width:none;
+  height:100%;
+  transform:translateX(-50%);
+  transform-origin:50% 100%;
+  pointer-events:none;
+  user-select:none;
+  -webkit-user-drag:none;
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent 0%, rgba(0,0,0,.45) 5%, #000 14%, #000 86%, rgba(0,0,0,.45) 95%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, rgba(0,0,0,.55) 4%, #000 12%, #000 100%);
+  mask-image:
+    linear-gradient(90deg, transparent 0%, rgba(0,0,0,.45) 5%, #000 14%, #000 86%, rgba(0,0,0,.45) 95%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, rgba(0,0,0,.55) 4%, #000 12%, #000 100%);
+  -webkit-mask-composite:source-in;
+  mask-composite:intersect;
+  transition:opacity 1.3s ease;
+}
+
+/* ---- layer 3 : light grade (soft vignette + film grain, edges kept alive) ---- */
+.wp-cine > .wp-grade{
+  position:absolute;
+  inset:0;
+  z-index:3;
+  pointer-events:none;
+  background:
+    linear-gradient(180deg, rgba(3,5,11,.30) 0%, rgba(3,5,11,.06) 9%, rgba(3,5,11,0) 22%, rgba(3,5,11,0) 76%, rgba(3,5,11,.24) 100%),
+    radial-gradient(122% 96% at 50% 44%, rgba(2,4,9,0) 58%, rgba(2,4,9,.20) 88%, rgba(2,4,9,.38) 100%);
+}
+.wp-cine > .wp-grade::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:url("welcome-grain.png?v=1") repeat;
+  background-size:160px 160px;
+  opacity:.62;
+  mix-blend-mode:overlay;
+}
+
+/* ---- layer 4 : live typography ---- */
+.wp-cine > .wp-col{
+  position:absolute;
+  left:50%;
+  top:40%;
+  z-index:4;
+  width:min(44%, 500px);
+  margin:0;
+  text-align:center;
+  transform:translate(-50%,-50%);
+  transition:opacity 1.15s ease .12s;
+}
+.wp-cine .nameform-title{
+  display:block;
+  width:100%;
+  margin:0;
+  padding:0;
+  isolation:isolate;
+  font-size:0;
+  line-height:0;
+  letter-spacing:0;
+  color:transparent;
+  -webkit-text-stroke:0;
+  transform:none;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.55));
+}
+/* silk removed from the welcome lockup (user request) */
+.wp-cine .nameform-title::before{
+  display:none;
+}
+.wp-cine .wp-nameimg{
+  display:block;
+  width:100%;
+  height:auto;
+  pointer-events:none;
+  user-select:none;
+  -webkit-user-drag:none;
+  image-rendering:-webkit-optimize-contrast;
+}
+.wp-cine .wp-sr{
+  position:absolute;
+  width:1px; height:1px;
+  margin:-1px; padding:0; border:0;
+  overflow:hidden;
+  clip:rect(0 0 0 0);
+  clip-path:inset(50%);
+  white-space:nowrap;
+}
+.wp-cine .nameform-kicker,
+.wp-cine .nameform-col > p.nameform-world{
+  margin:0;
+  font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  font-weight:700;
+  font-size:clamp(.68rem, 1.3vw, .8rem);
+  font-size:clamp(.68rem, 1.2cqw, .8rem);
+  line-height:1;
+  letter-spacing:.42em;
+  text-transform:uppercase;
+  color:#fff;
+  text-shadow:0 1px 8px rgba(0,0,0,.8);
+  white-space:nowrap;
+  transition:opacity .9s ease .55s, transform .95s cubic-bezier(.2,.7,.2,1) .55s;
+}
+.wp-cine .nameform-kicker{
+  /* sit well clear of the figure's left shoulder (left of the portrait) */
+  left:calc(50% - 30vw);
+  left:calc(50% - 30cqw);
+  bottom:calc(100% + 1.8cqw);
+  text-align:left;
+}
+.wp-cine .nameform-col > p.nameform-world{
+  /* mirrored offset on the right so it clears the right arm */
+  right:-2vw;
+  right:calc(-2cqw);
+  top:calc(100% + 1.8cqw);
+  text-align:right;
+}
+.wp-cine .nameform-kicker::before,
+.wp-cine .nameform-col > p.nameform-world::after{
+  content:"";
+  display:inline-block;
+  width:2.6cqw;
+  height:1px;
+  vertical-align:middle;
+  background:currentColor;
+  opacity:.7;
+}
+.wp-cine .nameform-kicker::before{ margin-right:1.1cqw; }
+.wp-cine .nameform-col > p.nameform-world::after{ margin-left:1.1cqw; }
+
+/* ---- scroll cue under the name lockup (reference strip) ---- */
+.wp-cine .wp-scroll{
+  position:absolute;
+  left:50%;
+  top:calc(100% + clamp(34px, 5vw, 76px));
+  top:calc(100% + clamp(34px, 5.2cqw, 80px));
+  display:flex;
+  align-items:center;
+  gap:clamp(10px, 1.4vw, 16px);
+  gap:clamp(10px, 1.4cqw, 16px);
+  margin:0;
+  transform:translateX(-50%);
+  pointer-events:none;
+  color:rgba(255,255,255,.6);
+  font-family:"Space Grotesk","JetBrains Mono",ui-monospace,monospace;
+  font-weight:600;
+  font-size:clamp(.56rem, .9vw, .72rem);
+  font-size:clamp(.56rem, .92cqw, .72rem);
+  line-height:1;
+  letter-spacing:.52em;
+  text-transform:uppercase;
+  text-shadow:0 1px 6px rgba(0,0,0,.75);
+  white-space:nowrap;
+  transition:opacity .9s ease .85s, transform .95s cubic-bezier(.2,.7,.2,1) .85s;
+}
+.wp-cine .wp-scroll i{
+  flex:none;
+  width:2px;
+  height:clamp(13px, 1.5vw, 18px);
+  height:clamp(13px, 1.5cqw, 18px);
+  border-radius:2px;
+  background:linear-gradient(180deg,#ffb347 0%,#ff8a1f 58%,rgba(255,138,31,.18) 100%);
+  box-shadow:0 0 10px rgba(255,140,40,.6);
+  transform-origin:50% 0;
+  animation:wpScrollCue 2.4s cubic-bezier(.45,0,.25,1) infinite;
+}
+@keyframes wpScrollCue{
+  0%{transform:scaleY(.45);opacity:.35;}
+  45%{transform:scaleY(1);opacity:1;}
+  100%{transform:scaleY(.45);opacity:.35;}
+}
+
+/* ---- reveal (armed by JS, played when the slide enters view) ---- */
+.wp-cine.wp-armed:not(.is-in) > .wp-figure{ opacity:0; }
+.wp-cine.wp-armed:not(.is-in) > .wp-col{ opacity:0; }
+.wp-cine.wp-armed:not(.is-in) .nameform-kicker{ opacity:0; transform:translateY(8px); }
+.wp-cine.wp-armed:not(.is-in) .nameform-col > p.nameform-world{ opacity:0; transform:translateY(8px); }
+.wp-cine.wp-armed:not(.is-in) .wp-scroll{ opacity:0; transform:translate(-50%, 8px); }
+
+/* ---- short landscape viewports ---- */
+@media (max-height: 540px) and (orientation: landscape){
+  .wp-cine .nameform-kicker,
+  .wp-cine .nameform-col > p.nameform-world{ font-size:.58rem; }
+  .wp-cine .wp-scroll{ top:calc(100% + 24px); }
+}
+
+/* ---- portrait / phones : taller card, figure fills the frame ---- */
+@media (max-width: 720px), (max-width: 900px) and (orientation: portrait){
+  .wp-cine.nameform{
+    --wp-gap:12px;
+    width:calc(100% - 24px);
+    height:auto;
+    min-height:0;
+    aspect-ratio:4 / 5;
+    margin:20px auto;
+    border-radius:20px;
+  }
+  .wp-cine > .wp-bg{
+    background-position:72% 20%;
+  }
+  .wp-cine > .wp-figure{
+    left:50%;
+    bottom:0;
+    height:100%;
+    width:auto;
+    max-width:none;
+    object-fit:initial;
+    transform:translateX(-50%);
+  }
+  .wp-cine > .wp-col{
+    top:43%;
+    width:min(74%, 400px);
+  }
+  .wp-cine .nameform-kicker,
+  .wp-cine .nameform-col > p.nameform-world{
+    font-size:.62rem;
+    letter-spacing:.34em;
+  }
+  .wp-cine .nameform-kicker{ left:0; bottom:calc(100% + 12px); }
+  .wp-cine .nameform-col > p.nameform-world{ right:0; top:calc(100% + 12px); }
+  .wp-cine .nameform-kicker::before{ width:16px; margin-right:8px; }
+  .wp-cine .nameform-col > p.nameform-world::after{ width:16px; margin-left:8px; }
+  .wp-cine .wp-scroll{ top:calc(100% + 44px); }
+  .wp-cine > .wp-atmos{
+    background:
+      radial-gradient(circle at 8% 66%, rgba(255,186,120,.44) 0, rgba(255,150,80,.18) 10px, transparent 40px),
+      radial-gradient(circle at 14% 78%, rgba(96,160,255,.46) 0, rgba(70,130,255,.18) 8px, transparent 30px),
+      radial-gradient(circle at 90% 62%, rgba(255,186,120,.34) 0, rgba(255,150,80,.14) 10px, transparent 36px);
+  }
+}
+
+/* ---- reduced motion ---- */
+@media (prefers-reduced-motion: reduce){
+  .wp-cine > .wp-atmos::before{ animation:none !important; }
+  .wp-cine .wp-scroll i{ animation:none !important; }
+  .wp-cine > .wp-figure,
+  .wp-cine > .wp-col,
+  .wp-cine .nameform-kicker,
+  .wp-cine .nameform-col > p.nameform-world,
+  .wp-cine .wp-scroll,
+  .wp-cine > .wp-bg{ transition:none !important; }
+}
+
+/* ---- settle bounce: played by the snap scroller when the panel locks in ---- */
+@keyframes wpSettle{
+  0%{ transform:translateY(9px) scaleY(.9985); }
+  40%{ transform:translateY(-4px) scaleY(1.0012); }
+  66%{ transform:translateY(1.8px) scaleY(.9996); }
+  84%{ transform:translateY(-.7px) scaleY(1.0002); }
+  100%{ transform:translateY(0) scaleY(1); }
+}
+.wp-cine.wp-settle{ animation:wpSettle .8s cubic-bezier(.33,.66,.35,1) both; }
+@media (prefers-reduced-motion: reduce){
+  .wp-cine.wp-settle{ animation:none !important; }
+}

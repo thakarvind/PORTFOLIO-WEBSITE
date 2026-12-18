@@ -1,0 +1,194 @@
+/* ==========================================================================
+   PROJECTS - bento grid (reference structure, site theme)
+   Four feature cards in an alternating 7/5 - 5/7 twelve-column grid plus a
+   slim "More on GitHub" strip, all inside the section's .wrap panel.
+   Each card: full-bleed background image + dark legibility shade + bottom-left
+   title/description. The first card also carries a pill (stack).
+   Background images are placeholders from the site's own assets - swap the
+   inline background-image url per card when real project shots arrive.
+   ========================================================================== */
+
+#work .pj-bento{
+  display:grid;
+  grid-template-columns:repeat(12, minmax(0, 1fr));
+  gap:14px;
+  margin-top:34px;
+}
+
+#work .pj-cell{
+  position:relative;
+  display:block !important;
+  flex:none !important;
+  grid-column:span 7;
+  height:clamp(190px, 26vh, 240px);
+  min-height:0 !important;
+  padding:0 !important;
+  gap:0 !important;
+  border:1px solid rgba(255,255,255,.09) !important;
+  border-radius:18px !important;
+  background:#070609 !important;
+  overflow:hidden !important;
+  isolation:isolate;
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+  box-shadow:0 24px 60px -34px rgba(0,0,0,.9);
+  transition:border-color .35s ease, box-shadow .4s ease !important;
+}
+#work .pj-cell:nth-child(2){ grid-column:span 5; }
+#work .pj-cell:nth-child(3){ grid-column:span 5; }
+#work .pj-cell:nth-child(4){ grid-column:span 7; }
+#work .pj-cell:hover{
+  border-color:rgba(var(--pj-tint, 255,255,255), .3) !important;
+  box-shadow:0 30px 70px -34px rgba(0,0,0,.95);
+}
+
+#work .pj-bg{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  background-size:cover;
+  background-position:center;
+  transform:scale(1.02);
+  -webkit-filter:saturate(1.05) brightness(.82) contrast(1.06);
+  filter:saturate(1.05) brightness(.82) contrast(1.06);
+  transition:transform .9s cubic-bezier(.2,.7,.2,1);
+  pointer-events:none;
+}
+#work .pj-cell:hover .pj-bg{ transform:scale(1.07); }
+
+#work .pj-shade{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  background:
+    radial-gradient(90% 70% at 82% 0%, rgba(var(--pj-tint, 255,255,255), .12), transparent 62%),
+    linear-gradient(180deg, rgba(5,4,6,.08) 0%, rgba(5,4,6,.38) 52%, rgba(5,4,6,.94) 100%);
+}
+
+#work .pj-num{
+  position:absolute;
+  top:14px;
+  right:16px;
+  z-index:3;
+  display:block !important;
+  font-family:"JetBrains Mono",ui-monospace,monospace;
+  font-size:.58rem;
+  letter-spacing:.16em;
+  color:rgba(255,255,255,.55);
+  text-shadow:0 1px 8px rgba(0,0,0,.8);
+}
+#work .pj-logo{ display:none !important; }
+
+#work .pj-copy{
+  position:absolute;
+  left:20px;
+  right:20px;
+  bottom:16px;
+  z-index:3;
+  display:block;
+  pointer-events:none;
+}
+#work .pj-title{
+  margin:0 !important;
+  font-size:clamp(.98rem, 1.45vw, 1.12rem) !important;
+  font-weight:600 !important;
+  letter-spacing:-.01em !important;
+  line-height:1.2 !important;
+  color:#f6f3f0 !important;
+  text-shadow:0 1px 12px rgba(0,0,0,.6);
+}
+#work .pj-desc{
+  margin:5px 0 0 !important;
+  max-width:46ch;
+  font-size:.62rem !important;
+  line-height:1.5 !important;
+  color:rgba(255,255,255,.58) !important;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+
+/* first card: stack pill (reference prompt field, read-only) */
+#work .pj-pill{
+  position:absolute;
+  left:20px;
+  top:18px;
+  z-index:3;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  max-width:calc(100% - 84px);
+  padding:9px 12px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.18);
+  background:rgba(10,8,12,.42);
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+  font-family:"Space Grotesk",sans-serif;
+  font-size:.58rem;
+  font-weight:500;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.78);
+  white-space:nowrap;
+  overflow:hidden;
+}
+#work .pj-pill b{
+  flex:none;
+  font-weight:400;
+  font-size:.86rem;
+  line-height:1;
+  color:rgba(255,255,255,.9);
+}
+#work .pj-pill span{ overflow:hidden; text-overflow:ellipsis; }
+#work .pj-pill i{
+  flex:none;
+  font-style:normal;
+  font-size:.66rem;
+  color:var(--tint, #ff7a18);
+}
+
+/* slim "more" strip */
+#work .pj-cell.pj-more{
+  grid-column:span 12;
+  height:92px;
+  background:
+    radial-gradient(80% 120% at 12% 0%, rgba(255,122,24,.12), transparent 60%),
+    linear-gradient(120deg, #151016 0%, #0b090e 55%, #070609 100%) !important;
+}
+#work .pj-cell.pj-more .pj-copy{ bottom:50%; transform:translateY(50%); }
+#work .pj-cell.pj-more .pj-desc{ margin-top:3px !important; }
+#work .pj-arrow{
+  position:absolute;
+  right:20px;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:3;
+  font-size:1rem;
+  line-height:1;
+  color:var(--tint, #ff7a18);
+  transition:transform .35s ease;
+}
+#work .pj-cell.pj-more:hover .pj-arrow{ transform:translate(3px,-3px); }
+
+/* ---- small screens ---- */
+@media (max-width:860px){
+  #work .pj-bento{ gap:10px; margin-top:22px; }
+  #work .pj-cell,
+  #work .pj-cell:nth-child(2),
+  #work .pj-cell:nth-child(3),
+  #work .pj-cell:nth-child(4){ grid-column:span 12; height:180px; border-radius:15px !important; }
+  #work .pj-cell.pj-more{ height:76px; }
+  #work .pj-pill{ top:12px; left:14px; padding:7px 10px; font-size:.5rem; max-width:calc(100% - 60px); }
+  #work .pj-copy{ left:14px; right:14px; bottom:12px; }
+  #work .pj-title{ font-size:.94rem !important; }
+  #work .pj-desc{ font-size:.58rem !important; }
+  #work .pj-num{ top:10px; right:12px; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  #work .pj-bg{ transition:none; }
+  #work .pj-cell:hover .pj-bg{ transform:scale(1.02); }
+}
